@@ -1,0 +1,53 @@
+/**
+ * Demo 清单：只放元信息，不引入 React 组件，
+ * 这样后台与服务端页面也能安全读取（用于下拉选择、读取源码文件）。
+ */
+export interface DemoManifestEntry {
+  key: string;
+  name: string;
+  file: string;
+  /** 后台下拉里显示的一句话，说明这个 Demo 演示了什么。 */
+  note: string;
+}
+
+export const DEMO_MANIFEST: Record<string, DemoManifestEntry> = {
+  "magnet-select": {
+    key: "magnet-select",
+    name: "Magnetic select",
+    file: "magnet-select.tsx",
+    note: "点按选择，选中项膨胀、邻居被推开，芯片朝光标倾斜",
+  },
+  "elastic-slider": {
+    key: "elastic-slider",
+    name: "Elastic slider",
+    file: "elastic-slider.tsx",
+    note: "拖动时刻度轨道被拉伸、松手回弹到最近刻度，方向键也能调",
+  },
+  "jelly-tabs": {
+    key: "jelly-tabs",
+    name: "Jelly tabs",
+    file: "jelly-tabs.tsx",
+    note: "切换标签时指示块先挤压再弹到目标，带一点拖尾惯性",
+  },
+  "hover-dock": {
+    key: "hover-dock",
+    name: "Hover dock",
+    file: "hover-dock.tsx",
+    note: "图标按光标距离放大、邻居跟涨，触屏回落到点击选中",
+  },
+  "morph-loader": {
+    key: "morph-loader",
+    name: "Morph loader",
+    file: "morph-loader.tsx",
+    note: "圆、方、三角、星形之间连续变形的加载指示器",
+  },
+};
+
+export function listDemoEntries(): DemoManifestEntry[] {
+  return Object.values(DEMO_MANIFEST).sort((a, b) => a.key.localeCompare(b.key));
+}
+
+export function getDemoEntry(key: string | null): DemoManifestEntry | null {
+  if (!key) return null;
+  return DEMO_MANIFEST[key] ?? null;
+}

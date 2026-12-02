@@ -1,0 +1,8 @@
+# 这个项目自带独立 workspace 根，避免继承上层目录的 pnpm 配置。
+packages:
+  - "."
+
+# 使用提升式依赖布局：Windows 上 Next 的子依赖解析更稳。
+nodeLinker: hoisted
+# 不要在 pnpm dev / build 前自动跑 install 校验。
+verifyDepsBeforeRun: false

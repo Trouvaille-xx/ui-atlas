@@ -1,0 +1,209 @@
+.pageStack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.headText {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.searchField {
+  position: relative;
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  inset-inline-start: 0.8rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.searchInput {
+  padding-inline-start: 2.5rem;
+}
+
+.listControls {
+  display: grid;
+}
+
+.tableArea {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.tableWrap .actionsHead {
+  text-align: end;
+}
+
+.navButton {
+  gap: 0.35rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navButton:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/* ---------------------------------------------------------------- 登录 */
+
+.loginPage {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding: var(--space-6) var(--space-4);
+  background: var(--bg);
+}
+
+.loginCard {
+  inline-size: 100%;
+  max-inline-size: 23rem;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.loginHead {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.loginTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.loginFoot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.loginFoot a {
+  color: var(--ink-soft);
+  border-block-end: 1px solid transparent;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.loginFoot a:hover {
+  color: var(--ink);
+  border-block-end-color: var(--line-strong);
+}
+
+/* ---------------------------------------------------------------- 表单 Tab */
+
+.formTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+:global(.tab).formTab[aria-selected="true"]::after {
+  block-size: 2px;
+  background: var(--ink);
+}
+
+.tabDot {
+  flex: none;
+  inline-size: 0.35rem;
+  block-size: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.fieldError {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+:global(.input).inputError,
+:global(.select-input).inputError,
+:global(.textarea).inputError {
+  border-color: var(--danger);
+}
+
+.errorBanner {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--line));
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+}
+
+.saveNote {
+  font-size: 0.8125rem;
+  color: var(--ok);
+}
+
+:global(.btn--danger).dangerButton {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--line));
+}
+
+:global(.btn--danger).dangerButton:hover {
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  border-color: var(--danger);
+}
+
+.subBlock {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.subBlock + .subBlock {
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--line);
+}
+
+.subTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.addRow {
+  display: flex;
+}
+
+.tallTextarea {
+  min-block-size: 14rem;
+}
+
+@media (max-width: 47.99rem) {
+  .headActions {
+    inline-size: 100%;
+  }
+}

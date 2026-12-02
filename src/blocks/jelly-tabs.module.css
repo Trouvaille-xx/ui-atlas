@@ -1,0 +1,117 @@
+.tabs {
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  display: grid;
+  gap: 0.8rem;
+  --ease-jelly: cubic-bezier(0.2, 1.5, 0.35, 1);
+}
+
+.list {
+  position: relative;
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.indicator {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-block-end: 0.25rem;
+  inset-inline-start: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 160ms ease, transform 160ms var(--ease);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab:active {
+  transform: scale(0.94);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--surface);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.panel {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding-inline: 0.35rem;
+  animation: panel-in 320ms var(--ease) both;
+}
+
+.panelLabel {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.15rem + 1vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rule {
+  flex: 1;
+  block-size: 1px;
+  background: var(--line);
+  align-self: center;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator,
+  .tab {
+    transition: none;
+  }
+  .panel {
+    animation: none;
+  }
+}

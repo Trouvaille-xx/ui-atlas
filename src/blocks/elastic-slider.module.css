@@ -1,0 +1,133 @@
+.slider {
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  display: grid;
+  gap: 0.55rem;
+  padding-block: 0.15rem;
+}
+
+.readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 0.15rem;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.15rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur) ease;
+}
+
+.range {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  block-size: 3.1rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rail:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 2px;
+  margin-inline: 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tick {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 1px;
+  block-size: 0.32rem;
+  background: var(--line-strong);
+  transform: translate(-50%, -50%);
+}
+
+.tick[data-major="true"] {
+  block-size: 0.55rem;
+  background: var(--ink-faint);
+}
+
+.thumb {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  margin-inline-start: -0.8rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  will-change: transform;
+  opacity: 0;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease,
+    opacity var(--dur-fast) ease;
+}
+
+.slider[data-ready="true"] .thumb {
+  opacity: 1;
+}
+
+.rail:hover .thumb {
+  border-color: var(--accent);
+}
+
+.slider[data-dragging="true"] .thumb {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.slider[data-dragging="true"] .value {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value,
+  .thumb {
+    transition: none;
+  }
+  .thumb {
+    box-shadow: none;
+  }
+}
