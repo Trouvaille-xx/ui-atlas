@@ -144,10 +144,14 @@ export default function SwipeDeck({ params }: DemoProps) {
         {CARDS.map((card, index) => {
           const rel = (index - active + CARDS.length) % CARDS.length;
           const top = rel === 0;
-          const shift = top ? (leaving !== 0 ? leaving * 150 : drag * 100) : -drag * 6;
-          const rotate = top ? (leaving !== 0 ? leaving * maxTilt : drag * maxTilt) : 0;
-          const lift = top ? -Math.abs(drag) * 4 : rel === 1 ? 0.55 : 1.05;
-          const scale = top ? (dragging ? 1.02 : 1) : rel === 1 ? 0.96 : 0.92;
+          // 下面两张往两侧错开、逐层下沉，让叠放关系一眼可见
+          const stackShift = rel === 1 ? -2.2 : rel === 2 ? 2.2 : 0;
+          const stackLift = rel === 1 ? 0.85 : rel === 2 ? 1.7 : 0;
+          const stackRotate = 0;
+          const shift = top ? (leaving !== 0 ? leaving * 150 : drag * 100) : stackShift - drag * 6;
+          const rotate = top ? (leaving !== 0 ? leaving * maxTilt : drag * maxTilt) : stackRotate;
+          const lift = top ? -Math.abs(drag) * 4 : stackLift;
+          const scale = top ? (dragging ? 1.02 : 1) : rel === 1 ? 0.955 : 0.91;
           const transition =
             top && dragging
               ? "none"
@@ -163,7 +167,7 @@ export default function SwipeDeck({ params }: DemoProps) {
               aria-hidden={!top}
               style={{
                 transform: `translate3d(${shift}%, ${lift}${top ? "px" : "rem"}, 0) rotate(${rotate}deg) scale(${scale})`,
-                opacity: top && leaving !== 0 ? 0 : rel === 0 ? 1 : rel === 1 ? 0.95 : 0.85,
+                opacity: top && leaving !== 0 ? 0 : rel === 0 ? 1 : rel === 1 ? 0.94 : 0.86,
                 transition,
                 zIndex: CARDS.length - rel,
               }}

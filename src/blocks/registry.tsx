@@ -9,6 +9,8 @@ import HoverDock from "./hover-dock";
 import MorphLoader from "./morph-loader";
 import { BATCH_A } from "./batch-a";
 import { BATCH_B } from "./batch-b";
+import { BATCH_C } from "./batch-c";
+import { BATCH_D } from "./batch-d";
 
 /**
  * Demo 注册表：真实可运行的组件都挂在这里。
@@ -27,4 +29,6 @@ export const DEMO_REGISTRY: Record<string, ComponentType<DemoProps>> = {
   ...CORE,
   ...BATCH_A,
   ...BATCH_B,
+  ...BATCH_C,
+  ...BATCH_D,
 };

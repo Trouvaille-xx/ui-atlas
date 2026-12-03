@@ -1,0 +1,203 @@
+.wrap {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  inline-size: min(100%, 34rem);
+  block-size: 100%;
+  min-block-size: 9rem;
+  max-block-size: 21rem;
+  container-type: inline-size;
+}
+
+.figure {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 8rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  touch-action: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+}
+
+.after {
+  --sky-top: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --sky-bottom: color-mix(in srgb, var(--accent) 42%, var(--surface));
+  --sun: color-mix(in srgb, var(--accent) 80%, var(--surface));
+  --sun-glow: color-mix(in srgb, var(--accent) 55%, transparent);
+  --ridge-far: color-mix(in srgb, var(--accent) 38%, var(--ink));
+  --ridge-mid: color-mix(in srgb, var(--ink) 62%, var(--accent));
+  --ridge-near: var(--ink);
+  --water-top: color-mix(in srgb, var(--accent) 34%, var(--ink));
+  --water-bottom: color-mix(in srgb, var(--ink) 88%, var(--surface));
+  --reflection: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.before {
+  --sky-top: var(--surface-3);
+  --sky-bottom: color-mix(in srgb, var(--ink-faint) 16%, var(--surface-2));
+  --sun: var(--line-strong);
+  --sun-glow: color-mix(in srgb, var(--ink-faint) 22%, transparent);
+  --ridge-far: var(--line-strong);
+  --ridge-mid: var(--ink-faint);
+  --ridge-near: color-mix(in srgb, var(--ink) 58%, var(--surface-2));
+  --water-top: var(--surface-3);
+  --water-bottom: var(--ink-faint);
+  --reflection: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.sun {
+  position: absolute;
+  inset-inline-start: 60%;
+  inset-block-start: 14%;
+  inline-size: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 42% 38%,
+    var(--sun),
+    var(--sun-glow) 64%,
+    transparent 74%
+  );
+}
+
+.ridge {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 26%;
+}
+
+.ridgeFar {
+  block-size: 58%;
+  background: var(--ridge-far);
+  clip-path: polygon(0 100%, 16% 54%, 34% 74%, 52% 34%, 70% 64%, 86% 44%, 100% 62%, 100% 100%);
+}
+
+.ridgeMid {
+  block-size: 42%;
+  background: var(--ridge-mid);
+  clip-path: polygon(0 100%, 22% 46%, 40% 68%, 60% 30%, 82% 66%, 100% 40%, 100% 100%);
+}
+
+.ridgeNear {
+  block-size: 28%;
+  background: var(--ridge-near);
+  clip-path: polygon(0 100%, 26% 44%, 46% 72%, 68% 32%, 84% 58%, 100% 74%, 100% 100%);
+}
+
+.water {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 26%;
+  background: linear-gradient(180deg, var(--water-top), var(--water-bottom));
+}
+
+.glow {
+  position: absolute;
+  inset-block-end: 6%;
+  inset-inline-start: 57%;
+  inline-size: 26%;
+  block-size: 12%;
+  background: radial-gradient(ellipse at center, var(--reflection), transparent 72%);
+}
+
+.beforeLayer {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.tagLeft,
+.tagRight {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.tagLeft {
+  inset-inline-start: 0.6rem;
+}
+
+.tagRight {
+  inset-inline-end: 0.6rem;
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--pos);
+  inline-size: var(--knob, 2rem);
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+  border-radius: var(--radius-pill);
+}
+
+.handle:focus {
+  outline: none;
+}
+
+.handle:focus .knob {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.line {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 2px;
+  transform: translateX(-50%);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+.knob {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--knob, 2rem);
+  block-size: var(--knob, 2rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.handle:active .knob {
+  color: var(--accent);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle {
+    transition: none;
+  }
+}

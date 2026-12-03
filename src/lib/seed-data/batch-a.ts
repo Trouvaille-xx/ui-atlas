@@ -1,6 +1,6 @@
 import type { SeedBlock } from "./core";
 
-/** 批次 A 的种子条目（swipe-deck / ghost-type / radial-hold）。 */
+/** 批次 A 的种子条目（swipe-deck / radial-hold）。 */
 export const BATCH_A_BLOCKS: SeedBlock[] = [
   {
     slug: "swipe-deck",
@@ -64,68 +64,7 @@ export const BATCH_A_BLOCKS: SeedBlock[] = [
     featured: false,
     sortOrder: 70,
   },
-  {
-    slug: "ghost-type",
-    title: "Ghost type",
-    summary: "输入时行内浮出浅灰补全，Tab 或右方向键接受，候选可以点选。",
-    description:
-      "一个白底细边框的输入框，里面预填了一个字。继续输入时，框内会跟出一段浅灰半透明文字，把可能的词补完；输入框下方是一排候选词，点一下就把整词填进去。按 Tab 或右方向键接受补全，补上的文字立刻变成正文；整词填完后，输入框下沿会亮起一道强调色细线。候选数量与补全出现的迟速都能调。",
-    usage: "搜索框、标签输入、命令面板这类需要一边输入一边给建议的场景。",
-    structural: "form",
-    interactions: ["type"],
-    tags: ["input", "autocomplete", "ghost", "typing"],
-    demoKind: "react",
-    demoKey: "ghost-type",
-    htmlDemo: null,
-    props: [
-      {
-        name: "suggest",
-        type: "number",
-        defaultValue: "3",
-        description: "候选数量，2 到 4。",
-      },
-      {
-        name: "delay",
-        type: "number",
-        defaultValue: "35",
-        description: "补全出现的延迟，0 到 100；越大越从容。",
-      },
-    ],
-    controls: [
-      {
-        key: "suggest",
-        label: "候选数量",
-        type: "range",
-        min: 2,
-        max: 4,
-        step: 1,
-        defaultValue: 3,
-        hint: "输入框下方最多显示几个候选词",
-      },
-      {
-        key: "delay",
-        label: "补全延迟",
-        type: "range",
-        min: 0,
-        max: 100,
-        step: 1,
-        defaultValue: 35,
-        hint: "停下后多久浮出浅灰补全",
-      },
-    ],
-    prompt: `一个安静的白底输入框，细边框，里面预先填着一个字。继续输入时，字符右侧会慢慢浮出一段浅灰、半透明的文字，替你把词补完；停下越久它出现得越从容，快速打字时它会先让路，停手再跟上。输入框下方排着两到四枚候选胶囊，点一下就把整词填进去。
 
-按 Tab 或右方向键接受补全，浅灰文字立刻变成正文；继续敲字，提示自动刷新；按 Esc 收起提示。整词填完后，输入框下沿会亮起一道强调色细线。
-
-候选数量和补全出现的迟速都可以调。整体只有输入框、幽灵般的补全文和几枚候选，安静克制。
-
-适合搜索框、标签输入、命令面板这类一边输入一边给建议的场景。`,
-    sourceCode: null,
-    license: "MIT",
-    status: "published",
-    featured: false,
-    sortOrder: 80,
-  },
   {
     slug: "radial-hold",
     title: "Radial hold",
