@@ -281,43 +281,6 @@
   line-height: 1;
 }
 
-.explore__bar {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  inline-size: min(100%, 26rem);
-  padding: 0;
-  border: 0;
-  border-block-end: 1px solid var(--line-strong);
-  border-radius: 0;
-  background: transparent;
-  gap: 0;
-}
-
-.explore__indicator {
-  inset-block: auto;
-  inset-block-end: -1px;
-  inset-inline-start: 0;
-  inline-size: 25%;
-  block-size: 2px;
-  border-radius: 0;
-  background: var(--ink);
-  box-shadow: none;
-}
-
-.explore__tab {
-  min-block-size: 2.75rem;
-  border-radius: 0;
-  font-size: 0.875rem;
-}
-
-.explore__tab[data-active="true"] {
-  background: transparent;
-  box-shadow: none;
-}
-
-.explore__tab[data-active="true"]::after {
-  display: none;
-}
-
 .explore__panel {
   padding-block-start: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
 }
@@ -523,84 +486,6 @@
   display: none;
 }
 
-/* ---------------------------------------------------------------- 轴列表（横向大行） */
-
-.axis-list {
-  display: grid;
-  border-block-start: 1px solid var(--rule);
-}
-
-.axis-row {
-  display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) 9rem 2rem;
-  align-items: center;
-  gap: 1rem;
-  padding-block: clamp(0.9rem, 0.6rem + 0.8vw, 1.4rem);
-  border-block-end: 1px solid var(--rule);
-  transition: padding-inline-start var(--dur) var(--ease), color var(--dur-fast) ease;
-}
-
-.axis-row:hover {
-  padding-inline-start: 0.6rem;
-  color: var(--accent);
-}
-
-.axis-row__count {
-  color: var(--ink-faint);
-  font-size: 0.75rem;
-}
-
-.axis-row__label {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.35rem, 1.05rem + 1vw, 2rem);
-  letter-spacing: -0.03em;
-}
-
-.axis-row__slug {
-  color: var(--ink-faint);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-}
-
-.axis-row__arrow {
-  display: flex;
-  justify-content: flex-end;
-  color: var(--ink-faint);
-  opacity: 0;
-  transform: translate(-6px, 6px);
-  transition: opacity var(--dur) ease, transform var(--dur) var(--ease);
-}
-
-.axis-row:hover .axis-row__arrow {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-
-@media (max-width: 40rem) {
-  .axis-row {
-    grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
-  }
-
-  .axis-row__slug {
-    display: none;
-  }
-
-  .explore__bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    inline-size: 100%;
-  }
-
-  .explore__indicator {
-    display: none;
-  }
-
-  .explore__tab[data-active="true"] {
-    background: transparent;
-    border-block-end: 2px solid var(--ink);
-  }
-}
-
 /* ---------------------------------------------------------------- 浏览页 */
 
 .browse-results {
@@ -792,7 +677,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .block-card:hover .block-card__stage,
-  .axis-row:hover,
   .explore__all:hover,
   .hero:hover .eyebrow::before {
     transform: none;

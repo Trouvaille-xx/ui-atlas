@@ -196,148 +196,14 @@
   color: var(--ink-soft);
 }
 
-/* ---------------------------------------------------------------- 首页探索 Tab */
-
-.explore__bar {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  padding: 0.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--surface-2);
-}
-
-.explore__indicator {
-  position: absolute;
-  inset-block: 0.25rem;
-  inset-inline-start: 0.25rem;
-  inline-size: calc((100% - 0.5rem) / 4);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transform: translateX(calc(var(--tab-index) * 100%));
-  transition: transform var(--dur-slow) var(--ease);
-  pointer-events: none;
-}
-
-.explore__tab {
-  position: relative;
-  z-index: 1;
-  min-block-size: 2.5rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--ink-faint);
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease);
-}
-
-.explore__tab:hover {
-  color: var(--ink);
-}
-
-.explore__tab:active {
-  transform: scale(0.97);
-}
-
-.explore__tab[data-active="true"] {
-  color: var(--ink);
-  font-weight: 600;
-}
+/* ---------------------------------------------------------------- 首页精选 */
 
 .explore__panel {
   padding-block-start: var(--space-5);
   animation: pane-in var(--dur) var(--ease) both;
 }
 
-.axis-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.axis-tile {
-  position: relative;
-  display: grid;
-  gap: 0.25rem;
-  padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  overflow: hidden;
-  transition: border-color var(--dur) ease, transform var(--dur) var(--ease),
-    box-shadow var(--dur) ease;
-}
-
-.axis-tile:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-}
-
-.axis-tile:active {
-  transform: translateY(0) scale(0.99);
-}
-
-.axis-tile__count {
-  color: var(--accent);
-}
-
-.axis-tile__label {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.axis-tile__slug {
-  color: var(--ink-faint);
-  letter-spacing: 0.06em;
-}
-
-.axis-tile__arrow {
-  position: absolute;
-  inset-block-end: var(--space-3);
-  inset-inline-end: var(--space-3);
-  display: flex;
-  color: var(--ink-faint);
-  opacity: 0;
-  transform: translate(-4px, 4px);
-  transition: opacity var(--dur) ease, transform var(--dur) var(--ease);
-}
-
-.axis-tile:hover .axis-tile__arrow {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-
-@media (max-width: 56rem) {
-  .axis-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 40rem) {
-  .axis-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .explore__bar {
-    grid-template-columns: repeat(2, 1fr);
-    border-radius: var(--radius-lg);
-  }
-
-  .explore__indicator {
-    display: none;
-  }
-
-  .explore__tab[data-active="true"] {
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-  }
-
   .inside-list__row {
     grid-template-columns: 2rem minmax(0, 1fr);
   }
@@ -456,7 +322,6 @@
     animation-duration: 0.001ms !important;
   }
 
-  .explore__indicator,
   .viewer__seg-indicator {
     transition: none;
   }

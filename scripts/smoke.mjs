@@ -6,7 +6,7 @@
 const base = (process.argv[2] ?? "http://127.0.0.1:3200").replace(/\/$/, "");
 
 const CASES = [
-  { path: "/", expect: ["UI Atlas", "探索图鉴"] },
+  { path: "/", expect: ["UI Atlas", "精选条目"] },
   { path: "/browse", expect: ["全部条目"] },
   { path: "/interactions", expect: ["按交互方式"] },
   { path: "/components", expect: ["按结构组件"] },

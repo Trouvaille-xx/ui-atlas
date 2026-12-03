@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-import ExploreTabs from "@/components/explore-tabs";
+import FeaturedSection from "@/components/featured-section";
 import { listBlocks, getStats } from "@/lib/repo";
 import { INTERACTIONS, STRUCTURALS } from "@/lib/taxonomy";
 
@@ -11,7 +11,7 @@ export default function HomePage() {
   const blocks = listBlocks({ status: "published" });
   const stats = getStats();
   const featured = blocks.filter((block) => block.featured).slice(0, 6);
-  const recent = blocks.filter((block) => !block.featured).slice(0, 6);
+  const showcase = featured.length ? featured : blocks.slice(0, 6);
   const usedInteractions = INTERACTIONS.filter((c) => (stats.byInteraction[c.slug] ?? 0) > 0);
   const usedStructurals = STRUCTURALS.filter((c) => (stats.byStructural[c.slug] ?? 0) > 0);
 
@@ -47,14 +47,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <ExploreTabs
-          featured={featured.length ? featured : blocks.slice(0, 6)}
-          recent={recent}
-          interactions={usedInteractions}
-          structurals={usedStructurals}
-          interactionCounts={stats.byInteraction}
-          structuralCounts={stats.byStructural}
-        />
+        <FeaturedSection blocks={showcase} />
       </main>
       <SiteFooter />
     </div>
