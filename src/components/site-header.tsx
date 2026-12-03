@@ -6,9 +6,7 @@ import SiteSearch from "./site-search";
 import { useSiteShell } from "./site-shell";
 
 const LINKS = [
-  { href: "/", label: "图鉴" },
-  { href: "/browse", label: "浏览" },
-  { href: "/interactions", label: "交互" },
+  { href: "/browse", label: "组件" },
   { href: "/components", label: "结构" },
 ];
 
@@ -26,10 +24,11 @@ export default function SiteHeader() {
           </span>
         </Link>
 
+        <SiteSearch />
+
         <nav className="nav" aria-label="主导航">
           {LINKS.map((link) => {
-            const active =
-              link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+            const active = pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}
@@ -46,13 +45,6 @@ export default function SiteHeader() {
             关于
           </button>
         </nav>
-
-        <div className="site-header__end">
-          <SiteSearch />
-          <Link href="/admin" className="nav__admin">
-            后台
-          </Link>
-        </div>
       </div>
     </header>
   );

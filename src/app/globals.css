@@ -362,10 +362,6 @@ button {
 }
 
 @media (max-width: 47.99rem) {
-  .site-header__inner {
-    flex-wrap: wrap;
-  }
-
   .site-search__form {
     display: none;
   }
@@ -389,12 +385,6 @@ button {
   }
 
   /* 展开时独占一行，不压在导航上 */
-  .site-search[data-open="true"] {
-    flex-basis: 100%;
-    order: 3;
-    margin-inline-start: 0;
-  }
-
   .site-search[data-open="true"] .site-search__toggle {
     display: none;
   }
