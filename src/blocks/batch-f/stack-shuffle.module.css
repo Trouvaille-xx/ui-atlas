@@ -1,0 +1,119 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  inline-size: min(100%, 22rem);
+  block-size: 100%;
+  min-block-size: 9rem;
+  max-block-size: 20rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.live {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+}
+
+.stack {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  inline-size: min(100%, 18rem);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.card {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  block-size: 56%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  will-change: transform;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.card:nth-child(1) {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.card:active .number {
+  transform: scale(0.94);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.card:nth-child(1) .number {
+  color: var(--accent);
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@container (max-width: 14rem) {
+  .card {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .number {
+    font-size: 0.95rem;
+  }
+
+  .label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .number {
+    transition: none;
+  }
+}

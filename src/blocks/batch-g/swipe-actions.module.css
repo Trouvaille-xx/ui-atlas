@@ -1,0 +1,129 @@
+.root {
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.list {
+  display: grid;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.row {
+  position: relative;
+  overflow: hidden;
+  border-block-end: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.actions {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  z-index: 0;
+}
+
+.actions button {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  background: var(--surface-3);
+  color: var(--ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.actions button + button {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.actions button:hover {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.actions button + button:hover {
+  background: var(--accent-deep);
+  color: var(--surface);
+}
+
+.actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.front {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-block-size: 2.7rem;
+  padding-inline: 0.85rem;
+  background: var(--surface);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.front:active {
+  cursor: grabbing;
+}
+
+.front:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.front[data-open="true"] {
+  background: var(--surface);
+}
+
+.title {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.meta {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.foot {
+  min-block-size: 1.5rem;
+  padding-inline: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front,
+  .actions button {
+    transition: none;
+  }
+}

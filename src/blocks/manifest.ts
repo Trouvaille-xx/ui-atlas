@@ -6,6 +6,10 @@ import { BATCH_A_MANIFEST } from "./batch-a/manifest";
 import { BATCH_B_MANIFEST } from "./batch-b/manifest";
 import { BATCH_C_MANIFEST } from "./batch-c/manifest";
 import { BATCH_D_MANIFEST } from "./batch-d/manifest";
+import { BATCH_E_MANIFEST } from "./batch-e/manifest";
+import { BATCH_F_MANIFEST } from "./batch-f/manifest";
+import { BATCH_G_MANIFEST } from "./batch-g/manifest";
+import { BATCH_H_MANIFEST } from "./batch-h/manifest";
 
 export interface DemoManifestEntry {
   key: string;
@@ -54,6 +58,10 @@ export const DEMO_MANIFEST: Record<string, DemoManifestEntry> = {
   ...BATCH_B_MANIFEST,
   ...BATCH_C_MANIFEST,
   ...BATCH_D_MANIFEST,
+  ...BATCH_E_MANIFEST,
+  ...BATCH_F_MANIFEST,
+  ...BATCH_G_MANIFEST,
+  ...BATCH_H_MANIFEST,
 };
 
 export function listDemoEntries(): DemoManifestEntry[] {

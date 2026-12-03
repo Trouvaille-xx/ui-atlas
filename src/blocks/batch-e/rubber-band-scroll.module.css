@@ -1,0 +1,87 @@
+.viewport {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  block-size: clamp(8rem, 36vw, 10.5rem);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.viewport[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.content {
+  padding: 0.45rem 0.8rem 0.6rem;
+  will-change: transform;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-block-size: 2.2rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.title {
+  flex: 1;
+  min-inline-size: 0;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.scrollTrack {
+  position: absolute;
+  inset-block: 0.45rem;
+  inset-inline-end: 0.2rem;
+  inline-size: 0.14rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  pointer-events: none;
+}
+
+.scrollThumb {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink-faint);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    transition: none;
+  }
+}

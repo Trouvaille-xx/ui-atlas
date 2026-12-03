@@ -1,0 +1,234 @@
+.root {
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  display: grid;
+  gap: 0.35rem;
+  container-type: inline-size;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.panes {
+  position: relative;
+  block-size: clamp(8.5rem, 40vw, 11rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.panes[data-bounce="1"] {
+  animation: settle-a var(--settle, 360ms) cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.panes[data-bounce="2"] {
+  animation: settle-b var(--settle, 360ms) cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.left,
+.right {
+  position: absolute;
+  inset-block: 0;
+  overflow: hidden;
+  min-inline-size: 0;
+}
+
+.left {
+  inset-inline-start: 0;
+  inline-size: var(--split, 50%);
+  padding: 0.7rem 0.8rem;
+  border-inline-end: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.right {
+  inset-inline-start: var(--split, 50%);
+  inset-inline-end: 0;
+  padding: 0.7rem 0.8rem;
+  background: var(--surface-2);
+}
+
+.mono {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.title {
+  margin-block: 0.3rem 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 4.5cqw, 1.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rows {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 1.6rem;
+  padding-inline: 0.4rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.rows li[data-active="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.point {
+  inline-size: 0.28rem;
+  block-size: 0.28rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+  flex: none;
+}
+
+.count {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: var(--ink-faint);
+}
+
+.lines {
+  display: grid;
+  gap: 0.42rem;
+  margin-block-start: 0.2rem;
+}
+
+.lines span {
+  block-size: 0.34rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  opacity: 0.12;
+}
+
+.stat {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-start: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.divider {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--split, 50%);
+  inline-size: 2.75rem;
+  margin-inline-start: -1.375rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.line {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background: var(--line-strong);
+  transition: background-color 120ms ease;
+}
+
+.grip {
+  position: relative;
+  inline-size: 0.55rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.divider:hover .line,
+.divider[data-dragging="true"] .line {
+  background: var(--accent);
+}
+
+.divider:hover .grip,
+.divider[data-dragging="true"] .grip {
+  border-color: var(--accent);
+}
+
+.divider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+.divider:focus-visible .grip {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes settle-a {
+  0% {
+    transform: translateX(var(--amp, 3px));
+  }
+  45% {
+    transform: translateX(calc(var(--amp, 3px) * -0.45));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes settle-b {
+  0% {
+    transform: translateX(var(--amp, 3px));
+  }
+  45% {
+    transform: translateX(calc(var(--amp, 3px) * -0.45));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panes {
+    animation: none;
+  }
+  .line,
+  .grip {
+    transition: none;
+  }
+}

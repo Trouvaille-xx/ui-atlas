@@ -1,0 +1,145 @@
+.field {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  container-type: inline-size;
+}
+
+.hud {
+  inline-size: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.stage {
+  inline-size: min(16rem, 100%);
+  aspect-ratio: 3 / 2;
+}
+
+.card {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  border-radius: var(--radius-lg);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: clamp(0.8rem, 4cqw, 1.15rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.front {
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.faceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.back .mono {
+  color: var(--surface-3);
+}
+
+.dot {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 7cqw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.note {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.rule {
+  margin-block-start: auto;
+  block-size: 1px;
+  inline-size: 100%;
+  background: var(--line);
+}
+
+.points {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--surface);
+}
+
+.pointIndex {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

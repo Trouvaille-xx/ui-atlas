@@ -1,0 +1,89 @@
+.field {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  block-size: clamp(8rem, 36vw, 10.5rem);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  touch-action: manipulation;
+}
+
+.field::before {
+  content: "";
+  position: absolute;
+  inline-size: 46%;
+  aspect-ratio: 1;
+  border: 1px dashed var(--line-strong);
+  border-radius: 50%;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hud {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.halo {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  pointer-events: none;
+  transition: transform 140ms var(--ease), opacity 140ms ease;
+}
+
+.button {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-inline: 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  will-change: transform;
+}
+
+.button:hover {
+  border-color: var(--accent);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.button:active {
+  border-color: var(--accent-deep);
+}
+
+.dot {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo {
+    transition: none;
+  }
+}
