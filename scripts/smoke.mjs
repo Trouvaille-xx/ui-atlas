@@ -9,7 +9,7 @@ const CASES = [
   { path: "/", expect: ["UI Atlas", "精选条目"] },
   { path: "/browse", expect: ["全部条目"] },
   { path: "/interactions", expect: ["按交互方式"] },
-  { path: "/components", expect: ["按结构组件"] },
+  { path: "/components", expect: ["小世界正在装修中"] },
   { path: "/about", expect: ["UI Atlas"], status: 307 },
   { path: "/blocks/magnet-select", expect: ["Magnetic select", "参数"] },
   { path: "/blocks/hold-delete", expect: ["Hold to delete"] },

@@ -258,7 +258,6 @@ button {
   z-index: 30;
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: saturate(140%) blur(10px);
-  border-block-end: 1px solid var(--line);
 }
 
 .site-header__inner {
