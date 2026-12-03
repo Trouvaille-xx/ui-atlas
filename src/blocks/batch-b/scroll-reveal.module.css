@@ -1,0 +1,145 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.4rem;
+  gap: 0.6rem;
+  inline-size: min(100%, 23rem);
+  block-size: 100%;
+  min-block-size: 9rem;
+  max-block-size: 20rem;
+}
+
+.scroller {
+  position: relative;
+  min-block-size: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0.8rem 0.9rem;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.scroller:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.track {
+  display: grid;
+  gap: 0.85rem;
+  padding-block-end: 0.4rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  opacity: 0.16;
+  transform: translateY(var(--travel, 1rem));
+  transition: transform 420ms var(--ease), opacity 420ms ease;
+  will-change: transform, opacity;
+}
+
+.item[data-shown="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--ink);
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-start: 0.35rem;
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 0.6875rem;
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: transform 260ms var(--ease), opacity 260ms ease;
+}
+
+.end[data-shown="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--ok);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.15rem;
+}
+
+.railTrack {
+  position: relative;
+  flex: 1;
+  inline-size: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: 50% 0;
+  transition: transform 120ms linear;
+  will-change: transform;
+}
+
+.doneMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border-radius: 50%;
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  opacity: 0;
+  transition: opacity 240ms ease, transform 240ms var(--ease);
+}
+
+.doneMark[data-shown="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .end,
+  .railFill,
+  .doneMark {
+    transition: none;
+  }
+
+  .item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .end {
+    opacity: 1;
+    transform: none;
+  }
+}

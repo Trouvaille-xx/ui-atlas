@@ -1,10 +1,17 @@
 import { CORE_BLOCKS, type SeedBlock } from "./core";
 import { DEMO_BLOCKS } from "./demos";
+import { BATCH_A_BLOCKS } from "./batch-a";
+import { BATCH_B_BLOCKS } from "./batch-b";
 
 /**
  * 种子条目：只在库里不存在同 slug 时插入，后台改过的条目不会被覆盖。
- * core.ts 放框架自带的样板条目；demos.ts 放各交互组件自带的条目。
+ * core.ts 放框架自带的样板条目；demos.ts / batch-a / batch-b 放各交互组件自带的条目。
  */
-export const SEED_BLOCKS: SeedBlock[] = [...CORE_BLOCKS, ...DEMO_BLOCKS];
+export const SEED_BLOCKS: SeedBlock[] = [
+  ...CORE_BLOCKS,
+  ...DEMO_BLOCKS,
+  ...BATCH_A_BLOCKS,
+  ...BATCH_B_BLOCKS,
+];
 
 export type { SeedBlock };

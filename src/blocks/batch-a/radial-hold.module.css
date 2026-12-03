@@ -1,0 +1,229 @@
+.root {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: var(--radius-lg);
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  inline-size: 62%;
+  aspect-ratio: 1;
+  border: 1px dashed var(--line-strong);
+  border-radius: 50%;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.topline {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.trigger {
+  position: relative;
+  z-index: 2;
+  inline-size: 4.1rem;
+  block-size: 4.1rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  touch-action: none;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease), opacity var(--dur) ease;
+}
+
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: -0.32rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.trigger:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.trigger:active {
+  transform: scale(0.97);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.trigger[data-open="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+.trigger[data-holding="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -0.42rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  animation: hold-ring 350ms linear forwards;
+}
+
+.readout {
+  position: absolute;
+  inset-block-end: 0.55rem;
+  inset-inline: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  min-block-size: 1rem;
+  pointer-events: none;
+}
+
+.menu {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.disc {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: menu-in 200ms var(--ease) both;
+}
+
+.wedge {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-soft);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.wedge[data-hot="true"] {
+  opacity: 1;
+}
+
+.sep {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  block-size: 50%;
+  background: var(--line);
+  transform-origin: 50% 100%;
+  z-index: 2;
+}
+
+.item {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 120ms ease;
+}
+
+.item[data-hot="true"] {
+  color: var(--accent-deep);
+  font-weight: 500;
+}
+
+.hub {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes hold-ring {
+  from {
+    transform: scale(0.7);
+    opacity: 0.25;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .wedge,
+  .item {
+    transition: none;
+  }
+  .trigger[data-holding="true"]::after,
+  .disc {
+    animation: none;
+  }
+}

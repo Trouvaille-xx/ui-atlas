@@ -2,6 +2,9 @@
  * Demo 清单：只放元信息，不引入 React 组件，
  * 这样后台与服务端页面也能安全读取（用于下拉选择、读取源码文件）。
  */
+import { BATCH_A_MANIFEST } from "./batch-a/manifest";
+import { BATCH_B_MANIFEST } from "./batch-b/manifest";
+
 export interface DemoManifestEntry {
   key: string;
   name: string;
@@ -10,7 +13,7 @@ export interface DemoManifestEntry {
   note: string;
 }
 
-export const DEMO_MANIFEST: Record<string, DemoManifestEntry> = {
+const CORE_MANIFEST: Record<string, DemoManifestEntry> = {
   "magnet-select": {
     key: "magnet-select",
     name: "Magnetic select",
@@ -41,6 +44,12 @@ export const DEMO_MANIFEST: Record<string, DemoManifestEntry> = {
     file: "morph-loader.tsx",
     note: "圆、方、三角、星形之间连续变形的加载指示器",
   },
+};
+
+export const DEMO_MANIFEST: Record<string, DemoManifestEntry> = {
+  ...CORE_MANIFEST,
+  ...BATCH_A_MANIFEST,
+  ...BATCH_B_MANIFEST,
 };
 
 export function listDemoEntries(): DemoManifestEntry[] {
