@@ -1,0 +1,126 @@
+.wrap {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.stage {
+  position: relative;
+  block-size: clamp(10rem, 40vw, 12rem);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.card {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 1rem;
+  inline-size: clamp(8rem, 44%, 11rem);
+  block-size: 7rem;
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  justify-items: start;
+  padding: 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  text-align: start;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 420ms cubic-bezier(0.22, 1.2, 0.36, 1);
+  will-change: transform;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 10;
+}
+
+.card[data-top="true"] {
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+}
+
+.card[data-top="true"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.7rem;
+  inset-inline-end: 0.7rem;
+  inline-size: 0.35rem;
+  block-size: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 5vw, 1.45rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.rule {
+  inline-size: 80%;
+  block-size: 1px;
+  margin-block-start: auto;
+  background: var(--line);
+}
+
+.toggle {
+  justify-self: end;
+  min-block-size: 2.2rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .toggle {
+    transition: none;
+  }
+}

@@ -8,6 +8,10 @@ import { BATCH_E_BLOCKS } from "./batch-e";
 import { BATCH_F_BLOCKS } from "./batch-f";
 import { BATCH_G_BLOCKS } from "./batch-g";
 import { BATCH_H_BLOCKS } from "./batch-h";
+import { BATCH_I_BLOCKS } from "./batch-i";
+import { BATCH_J_BLOCKS } from "./batch-j";
+import { BATCH_K_BLOCKS } from "./batch-k";
+import { BATCH_L_BLOCKS } from "./batch-l";
 
 /**
  * 种子条目：只在库里不存在同 slug 时插入，后台改过的条目不会被覆盖。
@@ -24,6 +28,10 @@ export const SEED_BLOCKS: SeedBlock[] = [
   ...BATCH_F_BLOCKS,
   ...BATCH_G_BLOCKS,
   ...BATCH_H_BLOCKS,
+  ...BATCH_I_BLOCKS,
+  ...BATCH_J_BLOCKS,
+  ...BATCH_K_BLOCKS,
+  ...BATCH_L_BLOCKS,
 ];
 
 export type { SeedBlock };

@@ -1,0 +1,137 @@
+.wrap {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+.card {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 100 / 62;
+  border-radius: var(--radius-lg);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+  container-type: inline-size;
+}
+
+.card[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.layer:nth-child(1) {
+  z-index: 1;
+}
+
+.left,
+.right {
+  z-index: 2;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: clamp(0.9rem, 5cqw, 1.3rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+.title {
+  margin-block-start: 0.15rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 7cqw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.note {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.rule {
+  margin-block-start: auto;
+  block-size: 1px;
+  inline-size: 100%;
+  background: var(--line);
+}
+
+.footRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  inline-size: 0.32rem;
+  block-size: 0.32rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.footText {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+
+.scar {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.scar path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scar {
+    transition: none;
+  }
+}

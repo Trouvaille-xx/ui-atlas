@@ -1,0 +1,72 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  inline-size: min(100%, 26rem);
+  block-size: 100%;
+  min-block-size: 9rem;
+  max-block-size: 21rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.state {
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 0.42rem;
+  align-content: center;
+  min-block-size: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  cursor: crosshair;
+  touch-action: none;
+  outline-offset: 3px;
+}
+
+.grid:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.cell {
+  justify-self: center;
+  align-self: center;
+  inline-size: 0.52rem;
+  block-size: 0.52rem;
+  border-radius: 0.14rem;
+  background: var(--ink-faint);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.cell[data-focus="true"] {
+  background: var(--accent);
+  box-shadow: 0 0 0 0.22rem color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

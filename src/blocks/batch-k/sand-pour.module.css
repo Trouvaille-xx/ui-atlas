@@ -1,0 +1,110 @@
+.root {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  block-size: clamp(9rem, 42vw, 13rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.hud {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.funnel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 26%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.funnel span {
+  position: absolute;
+  inset-block-start: 42%;
+  inline-size: 34%;
+  block-size: 1px;
+  background: var(--line-strong);
+}
+
+.funnel span:first-child {
+  inset-inline-start: 14%;
+  transform: rotate(24deg);
+  transform-origin: right center;
+}
+
+.funnel span:last-child {
+  inset-inline-end: 14%;
+  transform: rotate(-24deg);
+  transform-origin: left center;
+}
+
+.stream {
+  position: absolute;
+  inset-block-start: 26%;
+  inset-block-end: 12%;
+  inset-inline-start: 50%;
+  inline-size: 5px;
+  background: var(--ink);
+  opacity: 0.22;
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pile {
+  position: absolute;
+  inset-block-end: 12%;
+  inset-inline-start: 50%;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: translateX(-50%);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.grain {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.85;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
