@@ -3,66 +3,6 @@ import type { SeedBlock } from "./core";
 /** 批次 G 的种子条目（slingshot / scratch-reveal / drag-select / split-resize / swipe-actions）。 */
 export const BATCH_G_BLOCKS: SeedBlock[] = [
   {
-    slug: "slingshot",
-    title: "Slingshot",
-    summary: "按住皮兜向后拉，皮筋变细、虚线预告轨迹，松手小球飞出并反弹。",
-    description:
-      "一块浅色小场地，中间是弹弓支点，一颗蓝色小球停在皮兜上，两根皮筋连到两侧。按住小球向后拉，皮筋被拉长变细，小球跟着手指走，前方浮出一串由密到疏的虚线圆点预告落点；右上角实时显示力度与角度。松手后小球沿虚线弹出，撞到边界反弹减速，最后被收回支点。",
-    usage: "小游戏、教学演示这类用一次拖拽同时表达力度与方向的场景。",
-    structural: "feedback",
-    interactions: ["drag"],
-    tags: ["slingshot", "aim", "trajectory", "physics"],
-    demoKind: "react",
-    demoKey: "slingshot",
-    htmlDemo: null,
-    props: [
-      {
-        name: "power",
-        type: "number",
-        defaultValue: "55",
-        description: "发射力度，0 到 100；越大飞得越远。",
-      },
-      {
-        name: "trail",
-        type: "number",
-        defaultValue: "55",
-        description: "轨迹密度，0 到 100；越大虚线点越多。",
-      },
-    ],
-    controls: [
-      {
-        key: "power",
-        label: "发射力度",
-        type: "range",
-        min: 0,
-        max: 100,
-        step: 1,
-        defaultValue: 55,
-        hint: "小球飞出的速度",
-      },
-      {
-        key: "trail",
-        label: "轨迹密度",
-        type: "range",
-        min: 0,
-        max: 100,
-        step: 1,
-        defaultValue: 55,
-        hint: "虚线圆点的数量",
-      },
-    ],
-    prompt: `一块浅色的小场地，中间是弹弓的支点，一颗蓝色小球停在皮兜上，两根皮筋连到小球两侧。按住小球往后拉，皮筋被拉长、变细，小球跟着手指走，前方浮出一串由密到疏的虚线圆点，预告它会飞向哪里；右上角实时显示力度和角度。
-
-松手后小球沿着虚线弹出去，撞到边界会反弹、越来越慢，最后停住并被收回支点；用方向键也能瞄准，空格发射，Esc 收回。力度调大，飞得更远；轨迹点数调多，虚线更密。
-
-适合小游戏、教学演示这类需要用一次拖拽表达「力度 + 方向」的场景。`,
-    sourceCode: null,
-    license: "MIT",
-    status: "published",
-    featured: false,
-    sortOrder: 290,
-  },
-  {
     slug: "scratch-reveal",
     title: "Scratch reveal",
     summary: "拖动刮开银灰覆盖层，露出兑奖文字，刮过阈值自动全部揭开。",

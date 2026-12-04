@@ -2,12 +2,6 @@ import type { DemoManifestEntry } from "../manifest";
 
 /** 批次 G 的 Demo 清单（纯元信息，不引 React）。 */
 export const BATCH_G_MANIFEST: Record<string, DemoManifestEntry> = {
-  slingshot: {
-    key: "slingshot",
-    name: "Slingshot",
-    file: "batch-g/slingshot.tsx",
-    note: "拉皮筋瞄准，松手小球沿虚线飞出并反弹",
-  },
   "scratch-reveal": {
     key: "scratch-reveal",
     name: "Scratch reveal",
