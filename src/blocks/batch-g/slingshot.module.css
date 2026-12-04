@@ -1,10 +1,10 @@
 .arena {
   position: relative;
   inline-size: 100%;
-  max-inline-size: 28rem;
-  block-size: clamp(9rem, 44vw, 12rem);
+  max-inline-size: 48rem;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
@@ -23,60 +23,50 @@
   outline-offset: 4px;
 }
 
-.hud {
+.ground {
   position: absolute;
-  inset-block-start: 0.5rem;
-  inset-inline: 0.7rem;
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.14em;
-  color: var(--ink-faint);
-  pointer-events: none;
-  z-index: 4;
-}
-
-.target {
-  position: absolute;
-  inset-inline-start: 86%;
-  inset-block-start: 24%;
-  inline-size: 2.4rem;
-  block-size: 2.4rem;
-  margin-inline-start: -1.2rem;
-  margin-block-start: -1.2rem;
-  border: 1px dashed var(--line-strong);
-  border-radius: 50%;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 18%;
+  border-block-start: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  z-index: 0;
   pointer-events: none;
 }
 
-.anchor {
+.prong {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  inline-size: 0.65rem;
-  block-size: 0.65rem;
-  margin-inline-start: -0.325rem;
-  margin-block-start: -0.325rem;
-  border-radius: 50%;
-  border: 1.5px solid var(--ink-soft);
-  background: var(--surface);
-  pointer-events: none;
+  inline-size: 1px;
+  block-size: 0.34rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transform-origin: 0 50%;
   z-index: 2;
+  pointer-events: none;
 }
 
-.tip {
+.handle {
+  position: absolute;
+  inline-size: 0.34rem;
+  transform: translateX(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.crossbar {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  inline-size: 0.28rem;
-  block-size: 0.28rem;
-  margin-inline-start: -0.14rem;
-  margin-block-start: -0.14rem;
-  border-radius: 50%;
-  background: var(--ink-soft);
-  pointer-events: none;
+  inline-size: 1.15rem;
+  block-size: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
   z-index: 2;
+  pointer-events: none;
 }
 
 .band {
@@ -84,62 +74,136 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   inline-size: 1px;
-  block-size: 2.2px;
+  block-size: 0.12rem;
   border-radius: var(--radius-pill);
   background: var(--ink-soft);
+  opacity: 0.55;
   transform-origin: 0 50%;
-  pointer-events: none;
   z-index: 1;
+  pointer-events: none;
 }
 
-.dot {
+.pouch {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  inline-size: 0.22rem;
-  block-size: 0.22rem;
-  margin-inline-start: -0.11rem;
-  margin-block-start: -0.11rem;
-  border-radius: 50%;
-  background: var(--accent);
+  inline-size: 1.7rem;
+  block-size: 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.32rem;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
   pointer-events: none;
-  z-index: 1;
+  will-change: transform;
 }
 
 .ball {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
-  margin-inline-start: -0.575rem;
-  margin-block-start: -0.575rem;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 4px 10px -4px var(--ink);
-  pointer-events: none;
+  box-shadow: var(--shadow-sm);
   z-index: 3;
+  pointer-events: none;
   will-change: transform;
 }
 
-.readout {
+.dot {
   position: absolute;
-  inset-block-start: 1.65rem;
-  inset-inline-end: 0.7rem;
-  display: grid;
-  justify-items: end;
-  gap: 0.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.12em;
-  color: var(--ink-faint);
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 0.2rem;
+  block-size: 0.2rem;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  z-index: 1;
   pointer-events: none;
-  z-index: 4;
 }
 
-.readout span:last-child {
-  font-size: 0.7rem;
-  color: var(--ink-soft);
+.landing {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.65;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.stats {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.75rem;
+  inline-size: 5.4rem;
+  display: grid;
+  gap: 0.32rem;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "k v"
+    "b b";
+  column-gap: 0.4rem;
+  align-items: baseline;
+}
+
+.stat > span {
+  grid-area: k;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.stat > b {
+  grid-area: v;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat > i {
+  grid-area: b;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.stat > i > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 120ms ease;
 }
 
 .srOnly {
@@ -155,7 +219,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ball {
-    transition: none !important;
+  .ball,
+  .pouch,
+  .stat > i > span {
+    transition: none;
   }
 }

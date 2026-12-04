@@ -6,7 +6,7 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 export default function Slingshot({ params }: DemoProps) {
   const power = clamp(Number(params.power ?? 55), 0, 100);
   const trail = clamp(Number(params.trail ?? 55), 0, 100);
-  const [size, setSize] = useState({ w: 360, h: 180 });
+  const [size, setSize] = useState({ w: 360, h: 200 });
   const [ball, setBall] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [flying, setFlying] = useState(false);
@@ -16,36 +16,39 @@ export default function Slingshot({ params }: DemoProps) {
   const dragRef = useRef(false);
   const flyRef = useRef(false);
   const reducedRef = useRef(false);
-  const anchor = { x: size.w * 0.5, y: size.h * 0.62 };
+  const restY = (height: number) => height * 0.52;
+  const anchor = { x: size.w * 0.5, y: restY(size.h) };
+  const groundY = size.h * 0.82;
   const maxPull = Math.max(40, Math.min(size.w, size.h) * 0.34);
   const pull = { x: ball.x - anchor.x, y: ball.y - anchor.y };
   const ratio = clamp(Math.hypot(pull.x, pull.y) / maxPull, 0, 1);
   const strength = Math.round(ratio * 100);
   const angle = ratio > 0.1 ? Math.round((Math.atan2(pull.y, -pull.x) * 180) / Math.PI) : null;
   const impulse = 0.1 + (power / 100) * 0.16;
+  const tips = [{ x: anchor.x - Math.min(40, size.w * 0.075), y: anchor.y - 4 }, { x: anchor.x + Math.min(40, size.w * 0.075), y: anchor.y - 4 }];
+  const base = { x: anchor.x, y: Math.min(size.h - 10, anchor.y + Math.min(size.h * 0.32, 96)) };
+  const handleH = Math.max(0, size.h - 8 - base.y);
   useEffect(() => {
     const node = rootRef.current;
     if (!node) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedRef.current = mq.matches;
+    const onMotion = (event: MediaQueryListEvent) => {
+      reducedRef.current = event.matches;
+    };
+    mq.addEventListener("change", onMotion);
     const measure = () => {
       const rect = node.getBoundingClientRect();
-      const next = { w: rect.width || 360, h: rect.height || 180 };
+      const next = { w: rect.width || 360, h: rect.height || 200 };
       setSize(next);
-      if (!dragRef.current && !flyRef.current) setBall({ x: next.w * 0.5, y: next.h * 0.62 });
+      if (!dragRef.current && !flyRef.current) setBall({ x: next.w * 0.5, y: restY(next.h) });
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    reducedRef.current = mq.matches;
-    const onChange = (event: MediaQueryListEvent) => {
-      reducedRef.current = event.matches;
-    };
-    mq.addEventListener("change", onChange);
     return () => {
-      mq.removeEventListener("change", onChange);
+      observer.disconnect();
+      mq.removeEventListener("change", onMotion);
       cancelAnimationFrame(rafRef.current);
       window.clearTimeout(timerRef.current);
     };
@@ -53,8 +56,7 @@ export default function Slingshot({ params }: DemoProps) {
   function place(clientX: number, clientY: number) {
     const rect = rootRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const dx = clientX - rect.left - anchor.x;
-    const dy = clientY - rect.top - anchor.y;
+    const dx = clientX - rect.left - anchor.x, dy = clientY - rect.top - anchor.y;
     const scale = Math.min(1, maxPull / (Math.hypot(dx, dy) || 1));
     setBall({ x: anchor.x + dx * scale, y: anchor.y + dy * scale });
   }
@@ -63,12 +65,10 @@ export default function Slingshot({ params }: DemoProps) {
     window.clearTimeout(timerRef.current);
     flyRef.current = false;
     setFlying(false);
-    setBall({ x: size.w * 0.5, y: size.h * 0.62 });
-  }
-  function launch() {
+    setBall({ x: size.w * 0.5, y: restY(size.h) });
+  }  function launch() {
     if (dragRef.current || flyRef.current) return;
-    const dx = ball.x - anchor.x;
-    const dy = ball.y - anchor.y;
+    const dx = ball.x - anchor.x, dy = ball.y - anchor.y;
     if (Math.hypot(dx, dy) < 8) return;
     if (reducedRef.current) {
       reset();
@@ -125,25 +125,15 @@ export default function Slingshot({ params }: DemoProps) {
   }
   function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
     if (!dragRef.current) return;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
     dragRef.current = false;
     setDragging(false);
     if (ratio > 0.12) launch();
     else reset();
   }
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (event.key === " " || event.key === "Enter") {
-      event.preventDefault();
-      launch();
-      return;
-    }
-    if (event.key === "Escape") {
-      event.preventDefault();
-      reset();
-      return;
-    }
+    if (event.key === " " || event.key === "Enter") { event.preventDefault(); launch(); return; }
+    if (event.key === "Escape") { event.preventDefault(); reset(); return; }
     const step = event.key === "ArrowLeft" ? [-9, 0] : event.key === "ArrowRight" ? [9, 0] : event.key === "ArrowUp" ? [0, -9] : event.key === "ArrowDown" ? [0, 9] : null;
     if (!step) return;
     event.preventDefault();
@@ -153,46 +143,54 @@ export default function Slingshot({ params }: DemoProps) {
     setBall({ x: anchor.x + dx * scale, y: anchor.y + dy * scale });
   }
   const preview: Array<{ x: number; y: number }> = [];
+  let landing: { x: number; y: number } | null = null;
   if (ratio > 0.1 && !flying) {
-    const count = Math.round(5 + (trail / 100) * 15);
-    let vx = -pull.x * impulse;
-    let vy = -pull.y * impulse;
-    let x = ball.x;
-    let y = ball.y;
-    for (let index = 0; index < count; index += 1) {
-      for (let step = 0; step < 3; step += 1) {
-        vy += 0.32;
-        x += vx;
-        y += vy;
+    const count = Math.round(6 + (trail / 100) * 14);
+    const gap = Math.max(7, Math.min(size.w, size.h) * 0.035);
+    let vx = -pull.x * impulse, vy = -pull.y * impulse, x = ball.x, y = ball.y, travel = 0, lastX = x, lastY = y;
+    for (let frame = 0; frame < 240; frame += 1) {
+      vy += 0.32;
+      x += vx;
+      y += vy;
+      travel += Math.hypot(x - lastX, y - lastY);
+      lastX = x;
+      lastY = y;
+      if (travel >= gap && preview.length < count && x > 3 && x < size.w - 3 && y > 3) {
+        preview.push({ x, y });
+        travel = 0;
       }
-      preview.push({ x, y });
+      if (!landing && y >= groundY) landing = { x: clamp(x, 16, size.w - 16), y: groundY };
+      if (y > size.h + 60) break;
     }
   }
-  const tips = [{ x: anchor.x - 13, y: anchor.y - 17 }, { x: anchor.x + 13, y: anchor.y - 17 }];
-  const band = (tip: { x: number; y: number }) => {
-    const dx = ball.x - tip.x;
-    const dy = ball.y - tip.y;
-    return `translate3d(${tip.x}px, ${tip.y}px, 0) rotate(${(Math.atan2(dy, dx) * 180) / Math.PI}deg) scaleX(${Math.hypot(dx, dy) || 1}) scaleY(${1 - ratio * 0.45})`;
+  const armStyle = (tip: { x: number; y: number }) => {
+    const dx = tip.x - base.x, dy = tip.y - base.y;
+    return `translate3d(${base.x}px, ${base.y}px, 0) rotate(${(Math.atan2(dy, dx) * 180) / Math.PI}deg) scaleX(${Math.hypot(dx, dy)})`;
   };
+  const bandStyle = (tip: { x: number; y: number }, side: number) => {
+    const endX = ball.x + side * 9, dx = endX - tip.x, dy = ball.y - tip.y;
+    return `translate3d(${tip.x}px, ${tip.y}px, 0) rotate(${(Math.atan2(dy, dx) * 180) / Math.PI}deg) scaleX(${Math.hypot(dx, dy) || 1}) scaleY(${1 - ratio * 0.3})`;
+  };
+  const stats = [{ k: "PWR", v: String(strength).padStart(2, "0"), p: strength / 100 }, { k: "ANG", v: angle === null ? "—" : `${angle}°`, p: angle === null ? 0 : Math.min(1, Math.abs(angle) / 90) }];
   return (
-    <div
-      ref={rootRef} className={styles.arena} role="group" tabIndex={0} aria-label="弹弓：拖动皮兜或方向键瞄准，空格发射"
-      data-dragging={dragging} data-flying={flying} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp} onPointerCancel={reset} onKeyDown={handleKeyDown}
-    >
-      <div className={styles.hud} aria-hidden="true">
-        <span>SLINGSHOT</span><span>{`POWER ${String(strength).padStart(2, "0")}${angle === null ? "" : ` · ${angle}°`}`}</span>
-      </div>
-      <span className={styles.target} aria-hidden="true" />
-      <span className={styles.anchor} aria-hidden="true" style={{ transform: `translate3d(${anchor.x}px, ${anchor.y}px, 0)` }} />
-      <span className={styles.tip} aria-hidden="true" style={{ transform: `translate3d(${tips[0].x}px, ${tips[0].y}px, 0)` }} />
-      <span className={styles.tip} aria-hidden="true" style={{ transform: `translate3d(${tips[1].x}px, ${tips[1].y}px, 0)` }} />
-      <span className={styles.band} aria-hidden="true" style={{ transform: band(tips[0]) }} />
-      <span className={styles.band} aria-hidden="true" style={{ transform: band(tips[1]) }} />
+    <div ref={rootRef} className={styles.arena} role="group" tabIndex={0} aria-label="弹弓：拖动皮兜或方向键瞄准，空格发射" data-dragging={dragging} data-flying={flying} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={reset} onKeyDown={handleKeyDown}>
+      <span className={styles.ground} aria-hidden="true" />
+      <span className={styles.prong} aria-hidden="true" style={{ transform: armStyle(tips[0]) }} />
+      <span className={styles.prong} aria-hidden="true" style={{ transform: armStyle(tips[1]) }} />
+      <span className={styles.crossbar} aria-hidden="true" style={{ transform: `translate3d(${base.x}px, ${base.y}px, 0) translate(-50%, -50%)` }} />
+      <span className={styles.handle} aria-hidden="true" style={{ left: base.x, top: base.y, blockSize: handleH }} />
+      <span className={styles.band} aria-hidden="true" style={{ transform: bandStyle(tips[0], -1) }} />
+      <span className={styles.band} aria-hidden="true" style={{ transform: bandStyle(tips[1], 1) }} />
       {preview.map((dot, index) => (
-        <span key={index} className={styles.dot} aria-hidden="true" style={{ transform: `translate3d(${dot.x}px, ${dot.y}px, 0)`, opacity: 0.55 - (index / Math.max(1, preview.length)) * 0.4 }} />
+        <span key={index} className={styles.dot} aria-hidden="true" style={{ transform: `translate3d(${dot.x}px, ${dot.y}px, 0) translate(-50%, -50%)`, opacity: 0.7 - (index / Math.max(1, preview.length)) * 0.35 }} />
       ))}
-      <span className={styles.ball} aria-hidden="true" style={{ transform: `translate3d(${ball.x}px, ${ball.y}px, 0)`, transition: dragging || flying ? "none" : "transform 420ms cubic-bezier(0.22, 1.3, 0.36, 1)" }} />
+      {landing ? <span className={styles.landing} aria-hidden="true" style={{ transform: `translate3d(${landing.x}px, ${landing.y}px, 0) translate(-50%, -50%)` }} /> : null}
+      <span className={styles.pouch} aria-hidden="true" style={{ transform: `translate3d(${ball.x}px, ${ball.y}px, 0) translate(-50%, -50%)` }} />
+      <span className={styles.ball} aria-hidden="true" style={{ transform: `translate3d(${ball.x}px, ${ball.y}px, 0) translate(-50%, -50%)`, transition: dragging || flying ? "none" : "transform 420ms cubic-bezier(0.22, 1.3, 0.36, 1)" }} />
+      <span className={styles.title} aria-hidden="true">SLINGSHOT</span>
+      <div className={styles.stats} aria-hidden="true">
+        {stats.map((item) => <div key={item.k} className={styles.stat}><span>{item.k}</span><b>{item.v}</b><i><span style={{ transform: `scaleX(${item.p})` }} /></i></div>)}
+      </div>
       <span className={styles.srOnly} aria-live="polite">{`力度 ${strength}，角度 ${angle === null ? "未瞄准" : `${angle} 度`}`}</span>
     </div>
   );

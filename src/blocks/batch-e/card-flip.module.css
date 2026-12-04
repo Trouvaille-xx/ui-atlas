@@ -23,6 +23,37 @@
   aspect-ratio: 3 / 2;
 }
 
+.rock {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.rock[data-rocking="true"] {
+  animation: card-rock 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 翻到位后的小幅惯性摇摆 */
+@keyframes card-rock {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  22% {
+    transform: rotate(2.2deg) translateY(-1px);
+  }
+  46% {
+    transform: rotate(-1.5deg) translateY(0.5px);
+  }
+  68% {
+    transform: rotate(0.8deg);
+  }
+  85% {
+    transform: rotate(-0.3deg);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
 .card {
   position: relative;
   inline-size: 100%;
@@ -141,5 +172,9 @@
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
+  }
+
+  .rock[data-rocking="true"] {
+    animation: none;
   }
 }

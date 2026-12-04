@@ -17,11 +17,13 @@ export default function CardFlip({ params }: DemoProps) {
   const [angle, setAngle] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [pressed, setPressed] = useState(false);
+  const [rocking, setRocking] = useState(false);
 
   const angleRef = useRef(0);
   const startRef = useRef({ x: 0, angle: 0, moved: false });
   const widthRef = useRef(1);
   const reducedRef = useRef(false);
+  const rockTimer = useRef(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,7 +32,10 @@ export default function CardFlip({ params }: DemoProps) {
       reducedRef.current = event.matches;
     };
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    return () => {
+      mq.removeEventListener("change", onChange);
+      window.clearTimeout(rockTimer.current);
+    };
   }, []);
 
   function put(next: number) {
@@ -38,10 +43,19 @@ export default function CardFlip({ params }: DemoProps) {
     setAngle(next);
   }
 
+  // 翻面到位后给一点惯性摇摆，像卡片被按停
+  function rock() {
+    if (reducedRef.current) return;
+    window.clearTimeout(rockTimer.current);
+    setRocking(false);
+    rockTimer.current = window.setTimeout(() => setRocking(true), 420);
+  }
+
   function flip(target: number) {
     setDragging(false);
     setPressed(false);
     put(target);
+    rock();
   }
 
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
@@ -103,22 +117,27 @@ export default function CardFlip({ params }: DemoProps) {
 
       <div className={styles.stage} style={{ perspective: `${perspective}px` }}>
         <div
-          className={styles.card}
-          role="button"
-          tabIndex={0}
-          aria-label="翻转卡片，点击或拖动"
-          aria-pressed={flipped}
-          data-dragging={dragging}
-          style={{
-            transform: `rotateY(${angle}deg) scale(${pressed && !dragging ? 0.97 : 1})`,
-            transition,
-          }}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onKeyDown={handleKeyDown}
+          className={styles.rock}
+          data-rocking={rocking}
+          onAnimationEnd={() => setRocking(false)}
         >
+          <div
+            className={styles.card}
+            role="button"
+            tabIndex={0}
+            aria-label="翻转卡片，点击或拖动"
+            aria-pressed={flipped}
+            data-dragging={dragging}
+            style={{
+              transform: `rotateY(${angle}deg) scale(${pressed && !dragging ? 0.97 : 1})`,
+              transition,
+            }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onKeyDown={handleKeyDown}
+          >
           <div className={`${styles.face} ${styles.front}`}>
             <div className={styles.faceTop}>
               <span className={styles.mono}>01 / CARD</span>
@@ -142,6 +161,7 @@ export default function CardFlip({ params }: DemoProps) {
               ))}
             </ul>
           </div>
+        </div>
         </div>
       </div>
     </div>

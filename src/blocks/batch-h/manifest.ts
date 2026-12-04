@@ -20,12 +20,6 @@ export const BATCH_H_MANIFEST: Record<string, DemoManifestEntry> = {
     file: "batch-h/accordion-peek.tsx",
     note: "悬停展开预览、其余行压缩，点击可固定",
   },
-  "sticky-collapse-nav": {
-    key: "sticky-collapse-nav",
-    name: "Sticky collapse nav",
-    file: "batch-h/sticky-collapse-nav.tsx",
-    note: "滚动时导航收成细条并显示进度，回顶展开",
-  },
   "drag-trash": {
     key: "drag-trash",
     name: "Drag trash",
