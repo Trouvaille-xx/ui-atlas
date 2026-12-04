@@ -1,0 +1,139 @@
+.wrap {
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.panel {
+  position: relative;
+  block-size: clamp(9rem, 40vw, 12rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.panel[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.floor {
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-start: 84%;
+  block-size: 1px;
+  background: var(--line-strong);
+}
+
+.pulley {
+  position: absolute;
+  inset-block-start: 8%;
+  inset-inline-start: 50%;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin-inline-start: -1.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+
+.pulley::before {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.pulley span {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0.35rem;
+  block-size: 0.35rem;
+  margin: -0.175rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rope {
+  position: absolute;
+  inline-size: 1.5px;
+  background: var(--ink-soft);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.weight {
+  position: absolute;
+  inline-size: 2.7rem;
+  block-size: 2rem;
+  margin-inline-start: -1.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.weightLabel {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.handle {
+  position: absolute;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-inline-start: -0.625rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+  z-index: 2;
+}
+
+.handle span {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0.2rem;
+  block-size: 1.5px;
+  background: var(--ink);
+  transform: translateY(-50%);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

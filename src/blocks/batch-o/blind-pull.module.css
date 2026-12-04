@@ -1,0 +1,121 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  inline-size: min(100%, 24rem);
+  block-size: 100%;
+  min-block-size: 9rem;
+  max-block-size: 21rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.state {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+}
+
+.window {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  perspective: 700px;
+  outline-offset: -2px;
+}
+
+.window:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, var(--surface)), var(--surface));
+  transition: opacity 120ms ease;
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 28% 18%, var(--surface), transparent 62%);
+}
+
+.slats {
+  position: absolute;
+  inset-block: 4%;
+  inset-inline: 6%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.slat {
+  flex: 1;
+  border-radius: 0.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transform-origin: 50% 0;
+  transition: transform 160ms ease, opacity 160ms ease;
+  will-change: transform;
+}
+
+.rope {
+  position: absolute;
+  inset-block-start: 6%;
+  inset-inline-end: 0.6rem;
+  display: grid;
+  justify-items: center;
+  inline-size: 1.6rem;
+  block-size: 82%;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 260ms cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+
+.rope:active {
+  cursor: grabbing;
+}
+
+.ropeLine {
+  inline-size: 0.16rem;
+  block-size: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--ink-soft);
+}
+
+.handle {
+  position: absolute;
+  inset-block-end: -0.2rem;
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .slat,
+  .rope {
+    transition: none;
+  }
+}

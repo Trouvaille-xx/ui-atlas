@@ -1,0 +1,89 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  inline-size: min(100%, 25rem);
+  block-size: 100%;
+  min-block-size: 9rem;
+  max-block-size: 21rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.state {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-block-size: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -2px;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.board {
+  position: relative;
+  inline-size: min(84%, 16rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  background-image: radial-gradient(circle at 1px 1px, var(--surface-3) 1px, transparent 0);
+  background-size: 0.9rem 0.9rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.wall {
+  position: absolute;
+  border-radius: 0.12rem;
+  background: var(--ink-soft);
+  box-shadow: 0 0.08rem 0 var(--line-strong);
+}
+
+.ball {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--surface), var(--accent) 60%, var(--accent-deep));
+  box-shadow: 0 0.12rem 0.24rem color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    cursor: default;
+  }
+}

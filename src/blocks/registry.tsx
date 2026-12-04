@@ -19,6 +19,10 @@ import { BATCH_I } from "./batch-i";
 import { BATCH_J } from "./batch-j";
 import { BATCH_K } from "./batch-k";
 import { BATCH_L } from "./batch-l";
+import { BATCH_M } from "./batch-m";
+import { BATCH_N } from "./batch-n";
+import { BATCH_O } from "./batch-o";
+import { BATCH_P } from "./batch-p";
 
 /**
  * Demo 注册表：真实可运行的组件都挂在这里。
@@ -47,4 +51,8 @@ export const DEMO_REGISTRY: Record<string, ComponentType<DemoProps>> = {
   ...BATCH_J,
   ...BATCH_K,
   ...BATCH_L,
+  ...BATCH_M,
+  ...BATCH_N,
+  ...BATCH_O,
+  ...BATCH_P,
 };

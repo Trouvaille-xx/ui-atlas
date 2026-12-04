@@ -1,0 +1,149 @@
+.wrap {
+  inline-size: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.head {
+  inline-size: min(100%, clamp(10rem, 44vw, 15rem));
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.tools {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.state {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.reset {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.5rem;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  gap: 0.32rem;
+  inline-size: min(100%, clamp(10rem, 44vw, 15rem));
+  aspect-ratio: 1;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.grid:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.bubble {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 -0.12rem 0.18rem color-mix(in srgb, var(--line-strong) 35%, transparent), var(--shadow-sm);
+  transition: transform 160ms cubic-bezier(0.22, 1.2, 0.36, 1), opacity 160ms ease;
+}
+
+.shine {
+  position: absolute;
+  inset-inline-start: 22%;
+  inset-block-start: 18%;
+  inline-size: 26%;
+  block-size: 20%;
+  border-radius: 50%;
+  background: var(--surface);
+  opacity: 0.9;
+  filter: blur(0.5px);
+}
+
+.bubble[data-popped="true"] {
+  animation: bubble-pop calc(180ms + var(--rebound) * 140ms) cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  opacity: 0.75;
+  box-shadow: inset 0 0 0 0.16rem color-mix(in srgb, var(--line-strong) 28%, transparent);
+}
+
+.bubble[data-popped="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 27%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.bubble[data-popped="true"] .shine {
+  opacity: 0.18;
+  transform: scale(0.6);
+}
+
+.bubble[data-cursor="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes bubble-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(calc(0.66 - var(--rebound) * 0.06));
+  }
+  68% {
+    transform: scale(calc(0.86 + var(--rebound) * 0.04));
+  }
+  100% {
+    transform: scale(calc(0.8 + var(--rebound) * 0.04));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    transition: none;
+    animation: none;
+  }
+  .bubble[data-popped="true"] {
+    transform: scale(0.86);
+  }
+}
