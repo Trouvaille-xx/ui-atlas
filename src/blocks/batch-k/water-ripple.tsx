@@ -94,6 +94,7 @@ export default function WaterRipple({ params }: DemoProps) {
           aria-hidden="true"
           style={{ left: ripple.x, top: ripple.y, inlineSize: ripple.size, blockSize: ripple.size, "--dur": `${duration}ms` } as CSSProperties}
         >
+          <span className={styles.dot} aria-hidden="true" />
           {Array.from({ length: rings }, (_, index) => (
             <span key={index} className={styles.wave} style={{ animationDelay: `${index * (70 + ring * 0.5)}ms` }} />
           ))}

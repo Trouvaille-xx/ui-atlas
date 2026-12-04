@@ -69,15 +69,18 @@ export default function MagneticFilings({ params }: DemoProps) {
         const home = bases[index];
         let tx = home.x * w;
         let ty = home.y * h;
-        let tr = 0;
+        let tr = ((index * 53) % 140) - 70;
         if (target) {
           const dx = target.x - home.x * w;
           const dy = target.y - home.y * h;
           const distance = Math.hypot(dx, dy) || 1;
           const influence = Math.max(0, 1 - distance / radius);
-          tx += (dx / distance) * pull * influence * 4;
-          ty += (dy / distance) * pull * influence * 4;
-          tr = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+          if (influence > 0.02) {
+            tx += (dx / distance) * pull * influence * 4;
+            ty += (dy / distance) * pull * influence * 4;
+            const aligned = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+            tr = tr * (1 - influence) + aligned * influence;
+          }
         }
         filing.vx = (filing.vx + (tx - filing.x) * 0.08) * 0.82;
         filing.vy = (filing.vy + (ty - filing.y) * 0.08) * 0.82;
@@ -93,14 +96,15 @@ export default function MagneticFilings({ params }: DemoProps) {
       }
       if (!target && drift < 0.5 && speed < 0.02) {
         nodes.current.forEach((node, index) => {
-          if (node) node.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+          const base = ((index * 53) % 140) - 70;
+          if (node) node.style.transform = `translate3d(0, 0, 0) rotate(${base}deg)`;
           const filing = source[index];
           if (!filing) return;
           filing.x = bases[index].x * w;
           filing.y = bases[index].y * h;
           filing.vx = 0;
           filing.vy = 0;
-          filing.r = 0;
+          filing.r = base;
         });
         raf.current = 0;
       } else {
@@ -176,7 +180,7 @@ export default function MagneticFilings({ params }: DemoProps) {
             key={index}
             ref={(node) => { nodes.current[index] = node; }}
             className={styles.filing}
-            style={{ insetInlineStart: `${base.x * 100}%`, insetBlockStart: `${base.y * 100}%` }}
+            style={{ insetInlineStart: `${base.x * 100}%`, insetBlockStart: `${base.y * 100}%`, transform: `rotate(${((index * 53) % 140) - 70}deg)` }}
             aria-hidden="true"
           />
         ))}

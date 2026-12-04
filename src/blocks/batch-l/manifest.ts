@@ -6,13 +6,13 @@ export const BATCH_L_MANIFEST: Record<string, DemoManifestEntry> = {
     key: "magnetic-filings",
     name: "Magnetic filings",
     file: "batch-l/magnetic-filings.tsx",
-    note: "拖动磁铁，铁屑朝它排成放射状并聚拢，移开散回",
+    note: "拖动条形磁铁，细针状铁屑排成放射状并聚拢",
   },
-  slinky: {
-    key: "slinky",
-    name: "Slinky",
-    file: "batch-l/slinky.tsx",
-    note: "拖动弹簧拉长、松手回弹震荡，也能往侧面甩",
+  "spring-panel": {
+    key: "spring-panel",
+    name: "Spring panel",
+    file: "batch-l/spring-panel.tsx",
+    note: "拖动面板拉扯变形，松手按弹簧动力学回中震荡",
   },
   "marble-settle": {
     key: "marble-settle",
@@ -25,11 +25,5 @@ export const BATCH_L_MANIFEST: Record<string, DemoManifestEntry> = {
     name: "Magnetic particles",
     file: "batch-l/magnetic-particles.tsx",
     note: "光标把粒子吸成一团并绕着转，移开后带惯性散回",
-  },
-  "paper-fold": {
-    key: "paper-fold",
-    name: "Paper fold",
-    file: "batch-l/paper-fold.tsx",
-    note: "按住信纸往左下拖，沿折痕依次折起，露出背面",
   },
 };

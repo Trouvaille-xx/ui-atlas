@@ -14,18 +14,6 @@ export const BATCH_J_MANIFEST: Record<string, DemoManifestEntry> = {
     file: "batch-j/fold-panel.tsx",
     note: "拖动把面板沿中线对折，背面露出另一层内容",
   },
-  "sticker-peel": {
-    key: "sticker-peel",
-    name: "Sticker peel",
-    file: "batch-j/sticker-peel.tsx",
-    note: "光标掀贴纸角，点击撕下，可再贴回去",
-  },
-  "rubber-stamp": {
-    key: "rubber-stamp",
-    name: "Rubber stamp",
-    file: "batch-j/rubber-stamp.tsx",
-    note: "按住盖章，纸面震动，留下歪斜印记可叠印",
-  },
   "wave-text": {
     key: "wave-text",
     name: "Wave text",

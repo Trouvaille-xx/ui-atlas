@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { DemoProps } from "../types";
 import styles from "./spinning-top.module.css";
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+const BODY = "M33 46 Q33 40 40 40 L80 40 Q87 40 87 46 L64 100 Q61 108 58 100 Z";
+const STRIPE_GAP = 12;
 
 export default function SpinningTop({ params }: DemoProps) {
   const spinParam = clamp(Number(params.spin ?? 55), 0, 100);
@@ -20,6 +22,7 @@ export default function SpinningTop({ params }: DemoProps) {
   const dragging = useRef(false);
   const lastX = useRef(0);
   const reduced = useRef(false);
+  const clipId = useId().replace(/:/g, "");
 
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,7 +38,7 @@ export default function SpinningTop({ params }: DemoProps) {
       setLean(0);
       return;
     }
-    const decay = 0.992 - (friction / 100) * 0.001;
+    const decay = 0.987 - friction * 0.00012;
     const tick = () => {
       const next = speedRef.current * decay;
       speedRef.current = next;
@@ -43,17 +46,17 @@ export default function SpinningTop({ params }: DemoProps) {
         speedRef.current = 0;
         setSpeed(0);
         setFallen(true);
-        setLean(0.9);
+        setLean(0);
         setAngle(angleRef.current);
         raf.current = 0;
         return;
       }
-      angleRef.current += next * 0.9;
+      angleRef.current += next;
       phase.current += next * 0.7;
-      const wobble = Math.sin(phase.current) * Math.min(0.4, 0.08 + (1 - Math.min(1, Math.abs(next) / 7)) * 0.3);
+      const ratio = Math.min(1, Math.abs(next) / 7);
       setSpeed(next);
       setAngle(angleRef.current);
-      setLean(wobble);
+      setLean(Math.sin(phase.current) * (0.07 + (1 - ratio) * 0.36));
       raf.current = requestAnimationFrame(tick);
     };
     raf.current = requestAnimationFrame(tick);
@@ -64,6 +67,56 @@ export default function SpinningTop({ params }: DemoProps) {
     setFallen(false);
     loop();
   }
+
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragging.current = true;
+    lastX.current = event.clientX;
+    cancelAnimationFrame(raf.current);
+    setFallen(false);
+  }
+
+  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    if (!dragging.current) return;
+    const step = event.clientX - lastX.current;
+    lastX.current = event.clientX;
+    speedRef.current = clamp(speedRef.current + step * 0.09, -12, 12);
+    setFallen(false);
+    loop();
+  }
+
+  function handlePointerUp() {
+    if (!dragging.current) return;
+    dragging.current = false;
+    loop();
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      speedRef.current = clamp(speedRef.current + 1.2, -12, 12);
+      setFallen(false);
+      loop();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      speedRef.current = clamp(speedRef.current - 1.2, -12, 12);
+      setFallen(false);
+      loop();
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      fling();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      cancelAnimationFrame(raf.current);
+      speedRef.current = 0;
+      setSpeed(0);
+      setFallen(false);
+      setLean(0);
+    }
+  }
+
+  const offset = ((angle * 0.55) % STRIPE_GAP + STRIPE_GAP) % STRIPE_GAP;
 
   return (
     <div className={styles.wrap}>
@@ -79,45 +132,50 @@ export default function SpinningTop({ params }: DemoProps) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(clamp(Math.abs(speed) * 10, 0, 100))}
-        onPointerDown={(event) => {
-          if (event.pointerType === "mouse" && event.button !== 0) return;
-          event.currentTarget.setPointerCapture(event.pointerId);
-          dragging.current = true;
-          lastX.current = event.clientX;
-          cancelAnimationFrame(raf.current);
-        }}
-        onPointerMove={(event) => {
-          if (!dragging.current) return;
-          const dx = event.clientX - lastX.current;
-          lastX.current = event.clientX;
-          speedRef.current = clamp(speedRef.current + dx * 0.09, -16, 16);
-          setFallen(false);
-          loop();
-        }}
-        onPointerUp={() => { if (!dragging.current) return; dragging.current = false; loop(); }}
-        onPointerCancel={() => { dragging.current = false; loop(); }}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowRight") { event.preventDefault(); speedRef.current = clamp(speedRef.current + 1.2, -16, 16); setFallen(false); loop(); }
-          else if (event.key === "ArrowLeft") { event.preventDefault(); speedRef.current = clamp(speedRef.current - 1.2, -16, 16); setFallen(false); loop(); }
-          else if (event.key === "Enter" || event.key === " ") { event.preventDefault(); fling(); }
-          else if (event.key === "Escape") { event.preventDefault(); speedRef.current = 0; setFallen(false); setLean(0); }
-        }}
+        data-fallen={fallen}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onKeyDown={handleKeyDown}
       >
         <span
           className={styles.shadow}
-          style={{ transform: `translate(-50%, 0) scaleX(${(1 + Math.min(0.5, Math.abs(speed) * 0.05)).toFixed(2)})`, opacity: 0.18 + Math.min(0.3, Math.abs(speed) * 0.03) }}
           aria-hidden="true"
+          style={{
+            transform: `translateX(-50%) translateX(${fallen ? 24 : lean * 14}px) scaleX(${(1 + Math.min(0.45, Math.abs(speed) * 0.045)).toFixed(2)})`,
+            opacity: fallen ? 0.2 : 0.16 + Math.min(0.16, Math.abs(speed) * 0.025),
+          }}
         />
         <span
           className={styles.topWrap}
-          data-fallen={fallen}
-          style={{ transform: `rotateZ(${fallen ? 74 : (lean * 36).toFixed(1)}deg) translateX(${fallen ? 1.1 : 0}rem)` }}
           aria-hidden="true"
+          style={{
+            transform: fallen ? "translateX(1.4rem) rotate(78deg)" : `translateX(${lean * 6}px) rotate(${lean * 9}deg)`,
+            transition: fallen ? "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
+          }}
         >
-          <span className={styles.stem} />
-          <span className={styles.cone} style={{ transform: `rotate(${angle.toFixed(1)}deg)` }}>
-            <span className={styles.tip} />
-          </span>
+          <svg viewBox="0 0 120 130" className={styles.svg}>
+            <defs>
+              <clipPath id={clipId}>
+                <path d={BODY} />
+              </clipPath>
+            </defs>
+            <path d={BODY} className={styles.body} />
+            <g clipPath={`url(#${clipId})`}>
+              <g transform={`translate(${offset.toFixed(2)} 0)`}>
+                {Array.from({ length: 20 }, (_, index) => {
+                  const x = -48 + index * STRIPE_GAP;
+                  return <line key={index} x1={x} y1="38" x2={x} y2="112" className={index % 4 === 0 ? styles.accentStripe : styles.stripe} />;
+                })}
+              </g>
+            </g>
+            <ellipse cx="60" cy="42" rx="16" ry="4.2" className={styles.cap} />
+            <rect x="57.4" y="14" width="5.2" height="28" rx="2.6" className={styles.stem} />
+            <circle cx="60" cy="13.5" r="4.2" className={styles.knob} />
+            <path d="M56.5 103 L60 111 L63.5 103 Z" className={styles.tip} />
+            <path d={BODY} className={styles.outline} />
+          </svg>
         </span>
       </div>
     </div>

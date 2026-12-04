@@ -36,8 +36,8 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background-color: var(--surface);
-  background-image: radial-gradient(circle at 1px 1px, var(--surface-3) 1px, transparent 0);
-  background-size: 1.1rem 1.1rem;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 0);
+  background-size: 1.3rem 1.3rem;
   cursor: none;
   touch-action: none;
   outline-offset: 2px;
@@ -49,12 +49,13 @@
 
 .filing {
   position: absolute;
-  inline-size: 0.09rem;
-  block-size: 0.5rem;
-  margin-inline-start: -0.045rem;
-  margin-block-start: -0.25rem;
+  inline-size: 0.06rem;
+  block-size: 0.38rem;
+  margin-inline-start: -0.03rem;
+  margin-block-start: -0.19rem;
   border-radius: var(--radius-pill);
-  background: var(--ink-soft);
+  background: color-mix(in srgb, var(--ink) 82%, var(--surface));
+  opacity: 0.95;
   transform-origin: 50% 50%;
   will-change: transform;
   pointer-events: none;
@@ -65,19 +66,20 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   display: flex;
-  inline-size: 0.6rem;
-  block-size: 1.7rem;
-  margin-inline-start: -0.3rem;
-  margin-block-start: -0.85rem;
-  border-radius: var(--radius-xs);
+  inline-size: 0.72rem;
+  block-size: 2.15rem;
+  margin-inline-start: -0.36rem;
+  margin-block-start: -1.075rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 70%, transparent);
+  border-radius: 0.22rem;
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 0.35rem 0.7rem color-mix(in srgb, var(--ink) 16%, transparent);
   pointer-events: none;
   z-index: 3;
 }
 
 .magnetPole {
-  flex: 1;
+  flex: 1.55;
   background: var(--ink);
 }
 

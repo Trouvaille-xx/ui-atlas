@@ -74,12 +74,12 @@
 }
 
 .topNew,
-.bottomNew {
+.bottomOld {
   z-index: 1;
 }
 
 .topOld,
-.bottomOld {
+.bottomNew {
   z-index: 2;
 }
 

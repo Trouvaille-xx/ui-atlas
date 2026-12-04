@@ -1,0 +1,149 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  inline-size: min(100%, 25rem);
+  block-size: 100%;
+  min-block-size: 9rem;
+  max-block-size: 21rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.state {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-block-size: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-2);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0);
+  background-size: 1.2rem 1.2rem;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -2px;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  inline-size: min(78%, 18rem);
+  block-size: min(62%, 11rem);
+  min-block-size: 7rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.bar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 0.22rem;
+  background: var(--accent);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.7rem + 1.6vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.lines {
+  display: grid;
+  gap: 0.36rem;
+  margin-block-start: 0.1rem;
+}
+
+.lines span {
+  block-size: 0.34rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+}
+
+.lines span + span {
+  inline-size: 72%;
+}
+
+.foot {
+  align-self: end;
+  margin-block-start: auto;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.grip {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 0.22rem;
+  block-size: 2.2rem;
+  margin-block-start: -1.1rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 75%, var(--surface));
+  opacity: 0.55;
+}
+
+.grip[data-side="left"] {
+  inset-inline-start: 0.28rem;
+}
+
+.grip[data-side="right"] {
+  inset-inline-end: 0.28rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    cursor: default;
+  }
+  .panel {
+    will-change: auto;
+  }
+}

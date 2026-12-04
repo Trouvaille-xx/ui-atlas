@@ -1,13 +1,13 @@
 import type { SeedBlock } from "./core";
 
-/** 批次 L 的种子条目（magnetic-filings / slinky / marble-settle / magnetic-particles / paper-fold）。 */
+/** 批次 L 的种子条目（magnetic-filings / spring-panel / marble-settle / magnetic-particles）。 */
 export const BATCH_L_BLOCKS: SeedBlock[] = [
   {
     slug: "magnetic-filings",
     title: "Magnetic filings",
-    summary: "拖动磁铁，铁屑排成放射状聚拢，移开散回原位。",
+    summary: "拖动条形磁铁，细针状铁屑排成放射状聚拢，移开散回原位。",
     description:
-      "面板上散着一层细短铁屑。拖动磁铁靠近时，附近的铁屑朝磁铁方向倒过去，排成放射状细线并聚拢；磁铁移开，它们跟着转一下再散回原位。磁力范围与对齐程度可调。",
+      "面板上散着一层细针状铁屑。拖动一根深色条形磁铁靠近时，附近的铁屑朝磁铁方向倒伏，排成放射状细线并聚拢，越近越密、越顺；远处的铁屑仍保持随机角度。磁铁移开，它们带阻尼散回原位。磁力范围与对齐程度可调。",
     usage: "演示磁场、探索式画布、物理感氛围这类需要「看不见的力被看见」的场景。",
     structural: "feedback",
     interactions: ["drag"],
@@ -51,7 +51,7 @@ export const BATCH_L_BLOCKS: SeedBlock[] = [
         hint: "越大，铁屑排得越整齐、聚得越紧",
       },
     ],
-    prompt: `一块撒满细短铁屑的面板。按住拖动一块小磁铁靠近，附近的铁屑立刻朝磁铁方向倒过去，排成放射状的一道道细线，越靠近聚得越紧，磁铁周围像长出一圈绒毛；磁铁慢慢移开，铁屑先跟着转、再一根根散回原来的位置。磁力范围调大，被带动的地方更广；对齐调强，铁屑排得更整齐，磁铁像真的有了吸力。用方向键移动磁铁也能看到同样的反应。`,
+    prompt: `一块浅色面板上散着一层细针状铁屑，每一根都很细、很短，两端圆润。按住拖动一根干净的条形磁铁靠近，磁铁主体是深色的，一端带一小截钴蓝标记，落下淡淡的影子；附近的铁屑朝磁铁方向倒伏，排成放射状细线并聚拢，越靠近磁极越密、越顺，远处的铁屑还保持原来的随机角度。磁铁移开，铁屑先后散回原位，落定时轻轻抖一下。磁力范围调大，被带动的范围更广；对齐调强，铁屑排得更整齐。`,
     sourceCode: null,
     license: "MIT",
     status: "published",
@@ -59,24 +59,24 @@ export const BATCH_L_BLOCKS: SeedBlock[] = [
     sortOrder: 540,
   },
   {
-    slug: "slinky",
-    title: "Slinky",
-    summary: "拖动弹簧拉长、松手回弹震荡，也能往侧面甩。",
+    slug: "spring-panel",
+    title: "Spring panel",
+    summary: "拖动面板，边缘被拉扯变形，松手按弹簧回中并震荡。",
     description:
-      "一段银灰色的弹簧吊在画面上方，下端挂着一颗圆头。按住圆头往上拉会拉长，松手后带着惯性上下震荡、越荡越轻，最后挂回原长；往侧面甩会斜着摆开再绕回来。硬度与阻尼可调。",
-    usage: "物理感反馈、加载过渡、可把玩的装饰性元素这类需要真实弹性的场景。",
+      "一块干净的面板。按住任意位置或边缘拖动，面板整体跟着位移、轻微倾斜，边缘像被拉扯一样拉伸；靠近边缘拖时摆动更明显。松手后按弹簧动力学回到中间，来回震荡几次再停住。硬度与阻尼可调。",
+    usage: "物理感反馈、可把玩的面板、加载过渡这类需要真实回弹的场景。",
     structural: "layout",
     interactions: ["drag"],
-    tags: ["spring", "physics", "oscillate", "drag"],
+    tags: ["panel", "spring", "physics", "drag"],
     demoKind: "react",
-    demoKey: "slinky",
+    demoKey: "spring-panel",
     htmlDemo: null,
     props: [
       {
         name: "stiffness",
         type: "number",
         defaultValue: "55",
-        description: "弹簧硬度，0 到 100。",
+        description: "回弹硬度，0 到 100。",
       },
       {
         name: "damping",
@@ -107,7 +107,7 @@ export const BATCH_L_BLOCKS: SeedBlock[] = [
         hint: "越大，晃动平息得越快",
       },
     ],
-    prompt: `一段银灰色的弹簧吊在画面上方，下端挂着一颗圆头。按住圆头往上拉，弹簧被拉长、圈距变宽；松手之后它带着惯性上下弹跳，越荡越轻，几次之后安静地挂回原长。往侧面甩一下，弹簧会斜着摆开再绕回来，像真的金属线圈。硬度调大，回弹更急；阻尼调大，晃动更快平息。线圈拉得越长，圈距看起来越松，回弹时又会重新收紧。线圈落定时还会轻轻抖一下，像金属自己的余韵。`,
+    prompt: `一块浅色面板摆在桌面上。按住任意位置或边缘拖动，整块面板跟着手走，边角像被拉住一样拉伸、轻微倾斜，靠近边缘拖时摆动更明显；松手之后它按弹簧的节奏回到中间，来回震几下再停住。硬度调大，回中更急、弹得更硬；阻尼调大，震荡更快平息。不同边角拖出来的摆动方向也不一样，边角拖得越狠，回弹时晃得越久。面板本身不离开桌面。`,
     sourceCode: null,
     license: "MIT",
     status: "published",
@@ -225,61 +225,5 @@ export const BATCH_L_BLOCKS: SeedBlock[] = [
     status: "published",
     featured: false,
     sortOrder: 570,
-  },
-  {
-    slug: "paper-fold",
-    title: "Paper fold",
-    summary: "按住信纸往左下拖，沿折痕依次折起，露出背面。",
-    description:
-      "一张信纸。按住右侧往左下拉，纸片沿折痕一道一道折起，折起的部分翻到背面露出淡淡的字迹；拖过一半松手会自动折完，再反向拖则一层层展开。折数与手感可调。",
-    usage: "阅读进度、信封式卡片、可折叠说明这类需要纸感的场景。",
-    structural: "card",
-    interactions: ["drag"],
-    tags: ["paper", "fold", "crease", "drag"],
-    demoKind: "react",
-    demoKey: "paper-fold",
-    htmlDemo: null,
-    props: [
-      {
-        name: "folds",
-        type: "number",
-        defaultValue: "2",
-        description: "折痕数量，2 到 3。",
-      },
-      {
-        name: "ease",
-        type: "number",
-        defaultValue: "55",
-        description: "折叠手感，0 到 100。",
-      },
-    ],
-    controls: [
-      {
-        key: "folds",
-        label: "折数",
-        type: "range",
-        min: 2,
-        max: 3,
-        step: 1,
-        defaultValue: 2,
-        hint: "折数越多，最后折得越小",
-      },
-      {
-        key: "ease",
-        label: "手感",
-        type: "range",
-        min: 0,
-        max: 100,
-        step: 1,
-        defaultValue: 55,
-        hint: "越大越从容，越小越干脆",
-      },
-    ],
-    prompt: `一张折好的信纸。按住右侧往左下拉，纸片沿着折痕一道一道折起，被折起来的部分翻到背面，露出淡淡的字迹；拖过一半松手，它会自己折完，变成小小一叠；再往反方向拖，又一层层展开。折数调成三折，纸会折得更小；手感调软，折起来更从容，调硬则干脆利落。折好的每一层都贴着前一层，边缘对齐，像真的被手掌压过。最后叠成的小块停在手边，边角整整齐齐。`,
-    sourceCode: null,
-    license: "MIT",
-    status: "published",
-    featured: false,
-    sortOrder: 580,
   },
 ];
