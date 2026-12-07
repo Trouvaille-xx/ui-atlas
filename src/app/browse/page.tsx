@@ -3,6 +3,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import BlockCard from "@/components/block-card";
 import BrowseFilters from "@/components/browse-filters";
+import ScrollRestore from "@/components/scroll-restore";
 import { ChevronDown } from "@/components/icons";
 import { listBlocks } from "@/lib/repo";
 import { INTERACTIONS, STRUCTURALS } from "@/lib/taxonomy";
@@ -58,6 +59,7 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
 
   return (
     <div className="page">
+      <ScrollRestore />
       <SiteHeader />
       <main className="page__main">
         <section className="shell landing">

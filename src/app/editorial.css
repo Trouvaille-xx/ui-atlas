@@ -191,12 +191,56 @@
 /* ---------------------------------------------------------------- 英雄区 */
 
 .hero {
+  position: relative;
   display: grid;
   justify-items: start;
   gap: clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
   padding-block-start: clamp(3.5rem, 2rem + 5vw, 8rem);
   padding-block-end: clamp(3.5rem, 2rem + 5vw, 8rem);
   border-block-end: 1px solid var(--rule);
+}
+
+/* 指针跟随：一层光斑 + 一层迟滞圆环，只重绘不重排 */
+.hero-pointer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) ease;
+}
+
+.hero-pointer[data-active="true"] {
+  opacity: 1;
+}
+
+.hero-pointer__glow,
+.hero-pointer__ring {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-pointer__glow {
+  background: radial-gradient(
+    42% 50% at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.42) * 100%),
+    color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 6%, transparent) 45%,
+    transparent 72%
+  );
+}
+
+.hero-pointer__ring {
+  background: radial-gradient(
+    circle 7rem at calc(var(--rx, 0.5) * 100%) calc(var(--ry, 0.42) * 100%),
+    transparent 96.5%,
+    color-mix(in srgb, var(--accent) 34%, transparent) 98%,
+    transparent 100%
+  );
+}
+
+.hero > *:not(.hero-pointer) {
+  position: relative;
+  z-index: 1;
 }
 
 .hero .eyebrow {

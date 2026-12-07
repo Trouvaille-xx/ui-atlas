@@ -2,6 +2,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import FeaturedSection from "@/components/featured-section";
+import HeroPointer from "@/components/hero-pointer";
 import { listBlocks, getStats } from "@/lib/repo";
 import { INTERACTIONS, STRUCTURALS } from "@/lib/taxonomy";
 
@@ -20,6 +21,7 @@ export default function HomePage() {
       <SiteHeader />
       <main className="page__main">
         <section className="shell hero">
+          <HeroPointer />
           <p className="eyebrow rise">Atlas · interaction &amp; component</p>
           <h1 className="display hero__title rise rise-1">
             把交互效果，做成<em>可以拿走的一页</em>。
