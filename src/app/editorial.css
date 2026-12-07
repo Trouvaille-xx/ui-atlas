@@ -18,9 +18,9 @@
 
 .site-header__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  column-gap: var(--grid-gap);
 }
 
 .brand {
@@ -132,19 +132,26 @@
   }
 }
 
-/* 窄屏：品牌左、搜索保持居中，导航落到第二行 */
+/* 窄屏：品牌与搜索同排（各占一半），导航落到第二行 */
 @media (max-width: 47.99rem) {
   .site-header__inner {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 0.15rem;
   }
 
-  .site-search {
-    justify-self: center;
+  .site-header .brand {
+    grid-column: 1 / span 1;
+  }
+
+  .site-search,
+  .site-header .site-search {
+    grid-column: 2 / span 1;
+    justify-self: end;
     margin-inline-start: 0;
   }
 
-  .nav {
+  .nav,
+  .site-header .nav {
     grid-column: 1 / -1;
     justify-self: start;
     inline-size: 100%;
@@ -324,7 +331,8 @@
 
 .block-grid {
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1rem, 0.45rem + 1.2vw, 1.75rem);
+  column-gap: var(--grid-gap);
+  row-gap: clamp(1.25rem, 0.8rem + 1.4vw, 2.25rem);
 }
 
 .block-grid > * {
@@ -560,8 +568,8 @@
 }
 
 .filter-bar {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.5rem, 0.3rem + 0.6vw, 1rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
   border-block: 1px solid var(--rule);
 }
 

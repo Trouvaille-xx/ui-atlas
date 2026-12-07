@@ -74,6 +74,9 @@
 
   --header-h: 4rem;
   --shell-max: 120rem;
+  /* 12 栏对齐：全站共用同一份栏间距与页边距 */
+  --grid-gap: clamp(0.75rem, 0.45rem + 0.9vw, 1.5rem);
+  --page-margin: clamp(1rem, 0.5rem + 1.6vw, 2.5rem);
 }
 
 *,
@@ -210,7 +213,7 @@ button {
 
 .shell {
   inline-size: 100%;
-  max-inline-size: min(var(--shell-max), 100% - 3rem);
+  max-inline-size: min(var(--shell-max), 100% - var(--page-margin) * 2);
   margin-inline: auto;
 }
 
@@ -262,12 +265,29 @@ button {
   backdrop-filter: saturate(140%) blur(10px);
 }
 
+/* 页头同样落在 12 栏上：品牌 / 搜索 / 导航各占 3 栏，搜索居中于 5–8 栏 */
 .site-header__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  gap: var(--space-5);
+  column-gap: var(--grid-gap);
   min-block-size: var(--header-h);
   padding-inline: 0;
+}
+
+.site-header .brand {
+  grid-column: 1 / span 3;
+  justify-self: start;
+}
+
+.site-header .nav {
+  grid-column: 10 / span 3;
+  justify-self: end;
+}
+
+.site-header .site-search {
+  grid-column: 5 / span 4;
+  justify-self: center;
 }
 
 .brand {
@@ -608,10 +628,15 @@ button {
 
 .filter-bar {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
   padding-block: 0.9rem;
   border-block: 1px solid var(--line);
+}
+
+.filter-bar > * {
+  grid-column: span 6;
+  min-inline-size: 0;
 }
 
 .filter-select {
@@ -1971,7 +1996,16 @@ input[type="range"] {
 
 @media (min-width: 56rem) {
   .viewer__panel {
-    grid-template-columns: minmax(0, 1fr) 19rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .viewer__stage {
+    grid-column: span 8;
+  }
+
+  .viewer__side {
+    grid-column: span 4;
   }
 }
 
