@@ -320,28 +320,65 @@
   color: var(--accent);
 }
 
-/* ---------------------------------------------------------------- 卡片（无框） */
+/* ---------------------------------------------------------------- 卡片网格：12 栏 */
 
 .block-grid {
-  gap: clamp(1rem, 0.5rem + 1.5vw, 2.25rem) clamp(1rem, 0.5rem + 1.5vw, 2.5rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 0.45rem + 1.2vw, 1.75rem);
 }
 
+.block-grid > * {
+  grid-column: span 3;
+  min-inline-size: 0;
+}
+
+/* 超宽屏一行 6 个 */
+@media (min-width: 100rem) {
+  .block-grid > * {
+    grid-column: span 2;
+  }
+}
+
+/* 窄一些一行 3 个 */
+@media (max-width: 75rem) {
+  .block-grid > * {
+    grid-column: span 4;
+  }
+}
+
+/* 再窄一行 2 个 */
+@media (max-width: 48rem) {
+  .block-grid > * {
+    grid-column: span 6;
+  }
+}
+
+/* 首页精选保持一行 3 个（优先级高于上面的媒体查询） */
+.explore .block-grid > * {
+  grid-column: span 4;
+}
+
+/* ---------------------------------------------------------------- 卡片（有立体层次） */
+
 .block-card {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  overflow: visible;
-  transition: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) ease,
+    border-color var(--dur) ease;
 }
 
 .block-card:hover {
-  border-color: transparent;
-  transform: none;
-  box-shadow: none;
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .block-card:focus-within {
-  border-color: transparent;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .block-card__stage {
@@ -349,10 +386,10 @@
   min-block-size: 0;
   padding: clamp(0.75rem, 0.4rem + 1vw, 1.5rem);
   border: 0;
-  border-block-end: 0;
-  border-radius: var(--radius-lg);
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
   background: var(--surface-2);
-  transition: background-color var(--dur) ease, transform var(--dur-slow) var(--ease);
+  transition: background-color var(--dur) ease;
 }
 
 .block-card__stage::after {
@@ -361,12 +398,12 @@
 
 .block-card:hover .block-card__stage {
   background: color-mix(in srgb, var(--surface-2) 82%, var(--accent-soft));
-  transform: translateY(-3px);
+  transform: none;
 }
 
 .block-card__body {
   gap: 0.35rem;
-  padding: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
 }
 
 .block-card__index {
