@@ -278,6 +278,78 @@
   font-weight: 600;
 }
 
+/* ---------------------------------------------------------------- 浏览页落地区 */
+
+.landing {
+  display: grid;
+  justify-items: start;
+  gap: clamp(1rem, 0.8rem + 1vw, 1.6rem);
+  padding-block-start: clamp(3rem, 2rem + 5vw, 6.5rem);
+  padding-block-end: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+}
+
+.landing .eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+
+.landing__title {
+  max-inline-size: 16ch;
+  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+
+.landing__title em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.landing .lede {
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.25rem);
+  color: var(--ink-soft);
+  max-inline-size: 40ch;
+}
+
+.landing__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-start: 0.6rem;
+  padding-block-end: 0.35rem;
+  border-block-end: 1px solid var(--line-strong);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  transition: gap var(--dur) var(--ease), color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.landing__cue svg {
+  animation: cue-bob 2.6s ease-in-out infinite;
+}
+
+.landing__cue:hover {
+  gap: 0.8rem;
+  color: var(--accent);
+  border-block-end-color: var(--accent);
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.2rem);
+  }
+}
+
+.browse-head-section {
+  padding-block-start: clamp(1rem, 0.7rem + 1vw, 1.75rem);
+}
+
 /* ---------------------------------------------------------------- 探索区 */
 
 .explore {
@@ -338,13 +410,6 @@
 .block-grid > * {
   grid-column: span 3;
   min-inline-size: 0;
-}
-
-/* 超宽屏一行 6 个 */
-@media (min-width: 100rem) {
-  .block-grid > * {
-    grid-column: span 2;
-  }
 }
 
 /* 窄一些一行 3 个 */

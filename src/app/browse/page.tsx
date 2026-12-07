@@ -3,6 +3,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import BlockCard from "@/components/block-card";
 import BrowseFilters from "@/components/browse-filters";
+import { ChevronDown } from "@/components/icons";
 import { listBlocks } from "@/lib/repo";
 import { INTERACTIONS, STRUCTURALS } from "@/lib/taxonomy";
 
@@ -59,11 +60,25 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
     <div className="page">
       <SiteHeader />
       <main className="page__main">
-        <section className="shell section" style={{ paddingBlockStart: "2.5rem" }}>
+        <section className="shell landing">
+          <p className="eyebrow rise">Atlas · interaction &amp; component</p>
+          <h1 className="display landing__title rise rise-1">
+            把交互效果，做成<em>可以拿走的一页</em>。
+          </h1>
+          <p className="lede rise rise-2">
+            {allBlocks.length} 个亲手做过的手感样本，每一页都能直接玩。
+          </p>
+          <a className="landing__cue rise rise-3" href="#results">
+            向下滚动看全部条目
+            <ChevronDown size={18} />
+          </a>
+        </section>
+
+        <section className="shell section browse-head-section">
           <div className="section__head">
-            <div className="stack" style={{ gap: "0.6rem" }}>
-              <p className="eyebrow">交互组件图鉴 · 全部条目</p>
-              <h1 className="display--sm">UI Atlas</h1>
+            <div className="stack" style={{ gap: "0.4rem" }}>
+              <p className="eyebrow">browse</p>
+              <h2 className="section__title">全部条目</h2>
             </div>
             <span className="mono">{blocks.length} 条</span>
           </div>
